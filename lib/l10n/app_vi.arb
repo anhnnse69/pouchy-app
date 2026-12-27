@@ -1,0 +1,12 @@
+{
+  "@@locale": "vi",
+  "appName": "Pouchy",
+  "navHome": "Trang chủ",
+  "navWallets": "Ví & Hũ",
+  "navReports": "Báo cáo",
+  "navSettings": "Cài đặt",
+  "quickAddLabel": "Nhập nhanh",
+  "safeToSpendToday": "Hôm nay còn tiêu được",
+  "privacyToggleTooltip": "Ẩn hoặc hiện số dư",
+  "comingSoonPlaceholder": "Phân hệ sẵn sàng triển khai"
+}

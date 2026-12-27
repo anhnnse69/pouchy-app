@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "appName": "Pouchy",
+  "@appName": {
+    "description": "Application display name"
+  },
+  "navHome": "Home",
+  "navWallets": "Wallets",
+  "navReports": "Reports",
+  "navSettings": "Settings",
+  "quickAddLabel": "Quick Add",
+  "safeToSpendToday": "Safe to spend today",
+  "privacyToggleTooltip": "Toggle balance visibility",
+  "comingSoonPlaceholder": "Module ready for implementation"
+}

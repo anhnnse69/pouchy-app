@@ -1,8 +1,8 @@
 ## Summary
 <!-- Briefly describe what this PR changes and why. -->
 
-## Related Milestone / Sprint
-<!-- e.g., Sprint 1 — Encrypted DB PoC, PRD H-01 -->
+## Related Feature / PRD Reference
+<!-- e.g., Encrypted DB PoC, PRD H-01 -->
 
 ## Type of Change
 - [ ] `feat` — New feature

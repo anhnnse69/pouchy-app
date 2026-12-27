@@ -28,9 +28,9 @@
 
 ### Branching Model
 - `main` — Production-ready code only. Protected; changes enter via Pull Request.
-- `develop` — Active sprint integration branch. Protected; changes enter via Pull Request.
+- `develop` — Active integration branch. Protected; changes enter via Pull Request.
 - Working branches (from `develop`):
-  - `feat/<scope>` — New features (e.g., `feat/sprint1-encrypted-db`)
+  - `feat/<scope>` — New features (e.g., `feat/encrypted-db`)
   - `fix/<scope>` — Bug fixes
   - `refactor/<scope>` — Code restructuring without behavior changes
   - `chore/<scope>` — Tooling, CI, dependencies, docs

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Format, Analyze & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for Flutter project
+        id: check_flutter
+        run: |
+          if [ -f "pubspec.yaml" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No pubspec.yaml yet (pre-scaffold phase). Skipping Flutter checks."
+          fi
+
+      - name: Set up Flutter
+        if: steps.check_flutter.outputs.exists == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.29.3"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        if: steps.check_flutter.outputs.exists == 'true'
+        run: flutter pub get
+
+      - name: Check formatting
+        if: steps.check_flutter.outputs.exists == 'true'
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Run static analysis
+        if: steps.check_flutter.outputs.exists == 'true'
+        run: flutter analyze --fatal-infos
+
+      - name: Run tests
+        if: steps.check_flutter.outputs.exists == 'true'
+        run: flutter test --reporter expanded

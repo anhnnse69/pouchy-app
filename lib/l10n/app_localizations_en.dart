@@ -86,6 +86,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStartButton => 'Start using Pouchy';
 
   @override
+  String get onboardingGetStarted => 'Get started';
+
+  @override
+  String get onboardingPrivacyCompact =>
+      'Encrypted on-device · No bank linking';
+
+  @override
+  String get homeJarQuickDeposit => '+ Top up';
+
+  @override
+  String get jarDepositTitle => 'Add to savings jar';
+
+  @override
+  String get jarDepositCountsBudget => 'Count toward today\'s budget';
+
+  @override
+  String get walletsTotalAvailable => 'Total available balance';
+
+  @override
+  String get walletDetailSubtitle => 'Wallet balance breakdown';
+
+  @override
+  String get reportsAddFirstTx => 'Log your first transaction';
+
+  @override
+  String get settingsSecurityAction => 'Security details';
+
+  @override
+  String get settingsSecuritySheetTitle => 'On-device security';
+
+  @override
+  String get settingsSecuritySheetBody =>
+      'Your financial data is encrypted with AES-256 (SQLite3MultipleCiphers) using a device-only key stored in Android Keystore / iOS Keychain. Pouchy never links banks, reads SMS, or uploads data to third-party servers.';
+
+  @override
   String get onboardingCycleDay1 => 'Day 1 (Start of month)';
 
   @override

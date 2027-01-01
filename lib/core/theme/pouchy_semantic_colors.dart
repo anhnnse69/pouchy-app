@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Semantic financial and status colors exposed via `Theme.of(context)`.
-///
-/// Keeps widgets decoupled from hardcoded hex values and brightness branches.
+/// Semantic financial, organic surface, and morph-panel colors exposed via
+/// `Theme.of(context)`.
 @immutable
 final class PouchySemanticColors extends ThemeExtension<PouchySemanticColors> {
   const PouchySemanticColors({
@@ -20,11 +19,14 @@ final class PouchySemanticColors extends ThemeExtension<PouchySemanticColors> {
     required this.warningContainer,
     required this.danger,
     required this.dangerContainer,
-    required this.heroNormalStart,
-    required this.heroNormalEnd,
-    required this.heroWarningStart,
-    required this.heroWarningEnd,
-    required this.heroBadgeText,
+    required this.mintPanel,
+    required this.onMintPanel,
+    required this.apricotPanel,
+    required this.onApricotPanel,
+    required this.slatePanel,
+    required this.creamPanel,
+    required this.fabOlive,
+    required this.cardShadow,
   });
 
   final Color needs;
@@ -39,54 +41,61 @@ final class PouchySemanticColors extends ThemeExtension<PouchySemanticColors> {
   final Color warningContainer;
   final Color danger;
   final Color dangerContainer;
-  final Color heroNormalStart;
-  final Color heroNormalEnd;
-  final Color heroWarningStart;
-  final Color heroWarningEnd;
-  final Color heroBadgeText;
+  final Color mintPanel;
+  final Color onMintPanel;
+  final Color apricotPanel;
+  final Color onApricotPanel;
+  final Color slatePanel;
+  final Color creamPanel;
+  final Color fabOlive;
+  final Color cardShadow;
 
   static const light = PouchySemanticColors(
-    needs: AppColors.bucketNeedsLight,
-    needsContainer: AppColors.bucketNeedsContainerLight,
-    wants: AppColors.bucketWantsLight,
-    wantsContainer: AppColors.bucketWantsContainerLight,
-    savings: AppColors.bucketSavingsLight,
-    savingsContainer: AppColors.bucketSavingsContainerLight,
-    income: AppColors.sproutGreenLight,
-    incomeContainer: AppColors.sproutGreenContainerLight,
-    warning: AppColors.warningAmberLight,
-    warningContainer: AppColors.warningAmberContainerLight,
-    danger: AppColors.dangerCoralLight,
-    dangerContainer: AppColors.dangerCoralContainerLight,
-    heroNormalStart: AppColors.heroNormalStartLight,
-    heroNormalEnd: AppColors.heroNormalEndLight,
-    heroWarningStart: AppColors.heroWarningStartLight,
-    heroWarningEnd: AppColors.heroWarningEndLight,
-    heroBadgeText: AppColors.accentGoldLight,
+    needs: AppColors.needsLight,
+    needsContainer: AppColors.needsContainerLight,
+    wants: AppColors.wantsLight,
+    wantsContainer: AppColors.wantsContainerLight,
+    savings: AppColors.savingsLight,
+    savingsContainer: AppColors.savingsContainerLight,
+    income: AppColors.incomeLight,
+    incomeContainer: AppColors.incomeContainerLight,
+    warning: AppColors.warningLight,
+    warningContainer: AppColors.warningContainerLight,
+    danger: AppColors.dangerLight,
+    dangerContainer: AppColors.dangerContainerLight,
+    mintPanel: AppColors.mintSageLight,
+    onMintPanel: AppColors.onMintSageLight,
+    apricotPanel: AppColors.warmApricotLight,
+    onApricotPanel: AppColors.darkInkLight,
+    slatePanel: AppColors.softSlateLight,
+    creamPanel: AppColors.creamPaperDeepLight,
+    fabOlive: AppColors.oliveLeafLight,
+    cardShadow: Color(0x0D254043),
   );
 
   static const dark = PouchySemanticColors(
-    needs: AppColors.bucketNeedsDark,
-    needsContainer: AppColors.bucketNeedsContainerDark,
-    wants: AppColors.bucketWantsDark,
-    wantsContainer: AppColors.bucketWantsContainerDark,
-    savings: AppColors.bucketSavingsDark,
-    savingsContainer: AppColors.bucketSavingsContainerDark,
-    income: AppColors.sproutGreenDark,
-    incomeContainer: AppColors.sproutGreenContainerDark,
-    warning: AppColors.warningAmberDark,
-    warningContainer: AppColors.warningAmberContainerDark,
-    danger: AppColors.dangerCoralDark,
-    dangerContainer: AppColors.dangerCoralContainerDark,
-    heroNormalStart: AppColors.heroNormalStartDark,
-    heroNormalEnd: AppColors.heroNormalEndDark,
-    heroWarningStart: AppColors.heroWarningStartDark,
-    heroWarningEnd: AppColors.heroWarningEndDark,
-    heroBadgeText: AppColors.accentGoldDark,
+    needs: AppColors.needsDark,
+    needsContainer: AppColors.needsContainerDark,
+    wants: AppColors.wantsDark,
+    wantsContainer: AppColors.wantsContainerDark,
+    savings: AppColors.savingsDark,
+    savingsContainer: AppColors.savingsContainerDark,
+    income: AppColors.incomeDark,
+    incomeContainer: AppColors.incomeContainerDark,
+    warning: AppColors.warningDark,
+    warningContainer: AppColors.warningContainerDark,
+    danger: AppColors.dangerDark,
+    dangerContainer: AppColors.dangerContainerDark,
+    mintPanel: AppColors.mintSageDark,
+    onMintPanel: AppColors.onMintSageDark,
+    apricotPanel: AppColors.warmApricotDark,
+    onApricotPanel: AppColors.onWarmApricotDark,
+    slatePanel: AppColors.softSlateDark,
+    creamPanel: AppColors.forestCardDark,
+    fabOlive: AppColors.oliveLeafDark,
+    cardShadow: Color(0x26051313),
   );
 
-  /// Safely resolves semantic colors from [context], falling back to the
-  /// matching brightness palette if a widget test uses a plain `ThemeData`.
   static PouchySemanticColors of(BuildContext context) {
     final theme = Theme.of(context);
     return theme.extension<PouchySemanticColors>() ??
@@ -107,11 +116,14 @@ final class PouchySemanticColors extends ThemeExtension<PouchySemanticColors> {
     Color? warningContainer,
     Color? danger,
     Color? dangerContainer,
-    Color? heroNormalStart,
-    Color? heroNormalEnd,
-    Color? heroWarningStart,
-    Color? heroWarningEnd,
-    Color? heroBadgeText,
+    Color? mintPanel,
+    Color? onMintPanel,
+    Color? apricotPanel,
+    Color? onApricotPanel,
+    Color? slatePanel,
+    Color? creamPanel,
+    Color? fabOlive,
+    Color? cardShadow,
   }) {
     return PouchySemanticColors(
       needs: needs ?? this.needs,
@@ -126,11 +138,14 @@ final class PouchySemanticColors extends ThemeExtension<PouchySemanticColors> {
       warningContainer: warningContainer ?? this.warningContainer,
       danger: danger ?? this.danger,
       dangerContainer: dangerContainer ?? this.dangerContainer,
-      heroNormalStart: heroNormalStart ?? this.heroNormalStart,
-      heroNormalEnd: heroNormalEnd ?? this.heroNormalEnd,
-      heroWarningStart: heroWarningStart ?? this.heroWarningStart,
-      heroWarningEnd: heroWarningEnd ?? this.heroWarningEnd,
-      heroBadgeText: heroBadgeText ?? this.heroBadgeText,
+      mintPanel: mintPanel ?? this.mintPanel,
+      onMintPanel: onMintPanel ?? this.onMintPanel,
+      apricotPanel: apricotPanel ?? this.apricotPanel,
+      onApricotPanel: onApricotPanel ?? this.onApricotPanel,
+      slatePanel: slatePanel ?? this.slatePanel,
+      creamPanel: creamPanel ?? this.creamPanel,
+      fabOlive: fabOlive ?? this.fabOlive,
+      cardShadow: cardShadow ?? this.cardShadow,
     );
   }
 
@@ -161,15 +176,14 @@ final class PouchySemanticColors extends ThemeExtension<PouchySemanticColors> {
       )!,
       danger: Color.lerp(danger, other.danger, t)!,
       dangerContainer: Color.lerp(dangerContainer, other.dangerContainer, t)!,
-      heroNormalStart: Color.lerp(heroNormalStart, other.heroNormalStart, t)!,
-      heroNormalEnd: Color.lerp(heroNormalEnd, other.heroNormalEnd, t)!,
-      heroWarningStart: Color.lerp(
-        heroWarningStart,
-        other.heroWarningStart,
-        t,
-      )!,
-      heroWarningEnd: Color.lerp(heroWarningEnd, other.heroWarningEnd, t)!,
-      heroBadgeText: Color.lerp(heroBadgeText, other.heroBadgeText, t)!,
+      mintPanel: Color.lerp(mintPanel, other.mintPanel, t)!,
+      onMintPanel: Color.lerp(onMintPanel, other.onMintPanel, t)!,
+      apricotPanel: Color.lerp(apricotPanel, other.apricotPanel, t)!,
+      onApricotPanel: Color.lerp(onApricotPanel, other.onApricotPanel, t)!,
+      slatePanel: Color.lerp(slatePanel, other.slatePanel, t)!,
+      creamPanel: Color.lerp(creamPanel, other.creamPanel, t)!,
+      fabOlive: Color.lerp(fabOlive, other.fabOlive, t)!,
+      cardShadow: Color.lerp(cardShadow, other.cardShadow, t)!,
     );
   }
 }

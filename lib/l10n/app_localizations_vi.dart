@@ -86,6 +86,41 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingStartButton => 'Bắt đầu dùng Pouchy';
 
   @override
+  String get onboardingGetStarted => 'Bắt đầu';
+
+  @override
+  String get onboardingPrivacyCompact =>
+      'Lưu cục bộ mã hóa · Không liên kết ngân hàng';
+
+  @override
+  String get homeJarQuickDeposit => '+ Góp';
+
+  @override
+  String get jarDepositTitle => 'Góp vào ống heo';
+
+  @override
+  String get jarDepositCountsBudget => 'Trừ vào ngân sách hôm nay';
+
+  @override
+  String get walletsTotalAvailable => 'Tổng tài sản khả dụng';
+
+  @override
+  String get walletDetailSubtitle => 'Chi tiết số dư ví';
+
+  @override
+  String get reportsAddFirstTx => 'Ghi giao dịch đầu tiên';
+
+  @override
+  String get settingsSecurityAction => 'Chi tiết bảo mật';
+
+  @override
+  String get settingsSecuritySheetTitle => 'Bảo mật cục bộ trên máy';
+
+  @override
+  String get settingsSecuritySheetBody =>
+      'Dữ liệu tài chính được mã hóa chuẩn AES-256 (SQLite3MultipleCiphers) với khóa riêng lưu trong Android Keystore / iOS Keychain. Pouchy không liên kết ngân hàng, không đọc SMS và không tải dữ liệu lên máy chủ bên thứ ba.';
+
+  @override
   String get onboardingCycleDay1 => 'Ngày 1 (Đầu tháng)';
 
   @override

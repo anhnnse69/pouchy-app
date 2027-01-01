@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pouchy_app/core/database/app_database.dart';
 import 'package:pouchy_app/core/database/database_connection.dart';
 import 'package:pouchy_app/core/database/database_provider.dart';
@@ -25,6 +26,8 @@ import 'package:pouchy_app/features/wallets/presentation/wallets_screen.dart';
 import 'package:pouchy_app/l10n/app_localizations.dart';
 
 void main() {
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
   group('Final Acceptance — UI Edge Cases (375px, 1.3x font, Light & Dark)', () {
     Future<void> pumpScreen(
       WidgetTester tester, {
@@ -65,7 +68,8 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 450));
+      await tester.pump(const Duration(milliseconds: 450));
       final err = tester.takeException();
       expect(
         err,

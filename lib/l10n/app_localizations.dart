@@ -236,6 +236,72 @@ abstract class AppLocalizations {
   /// **'Start using Pouchy'**
   String get onboardingStartButton;
 
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingPrivacyCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted on-device · No bank linking'**
+  String get onboardingPrivacyCompact;
+
+  /// No description provided for @homeJarQuickDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Top up'**
+  String get homeJarQuickDeposit;
+
+  /// No description provided for @jarDepositTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to savings jar'**
+  String get jarDepositTitle;
+
+  /// No description provided for @jarDepositCountsBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Count toward today\'\'s budget'**
+  String get jarDepositCountsBudget;
+
+  /// No description provided for @walletsTotalAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total available balance'**
+  String get walletsTotalAvailable;
+
+  /// No description provided for @walletDetailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet balance breakdown'**
+  String get walletDetailSubtitle;
+
+  /// No description provided for @reportsAddFirstTx.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first transaction'**
+  String get reportsAddFirstTx;
+
+  /// No description provided for @settingsSecurityAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Security details'**
+  String get settingsSecurityAction;
+
+  /// No description provided for @settingsSecuritySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device security'**
+  String get settingsSecuritySheetTitle;
+
+  /// No description provided for @settingsSecuritySheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your financial data is encrypted with AES-256 (SQLite3MultipleCiphers) using a device-only key stored in Android Keystore / iOS Keychain. Pouchy never links banks, reads SMS, or uploads data to third-party servers.'**
+  String get settingsSecuritySheetBody;
+
   /// No description provided for @onboardingCycleDay1.
   ///
   /// In en, this message translates to:

@@ -59,5 +59,5 @@ void main(List<String> args) {
   stdout.writeln('  2. git add pubspec.yaml CHANGELOG.md');
   stdout.writeln('  3. git commit -m "chore(release): v$semver"');
   stdout.writeln('  4. git tag -a v$semver -m "Release v$semver"');
-  stdout.writeln('  5. git push origin main --follow-tags');
+  stdout.writeln('  5. git push origin develop --follow-tags');
 }

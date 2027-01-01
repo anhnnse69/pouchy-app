@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-01
+
 ### Added
 - Account-free Onboarding flow with 3 starter personas (Student, Office 50/30/20, Freelancer), live VND formatting, quick amount chips, and cycle start day picker.
 - Home Dashboard with 2-step Daily Safe-to-Spend hero card, cycle progress bar, Savings Jars overview, 1-Tap Habit Presets, and recent transactions with swipe-to-delete Undo.

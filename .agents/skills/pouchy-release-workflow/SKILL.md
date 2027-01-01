@@ -34,7 +34,7 @@ Checklist:
 
 ## Phase 2: Branching & Conventional Commits
 
-Never commit directly to `main`. Use a scoped branch (`feat/<slug>`, `fix/<slug>`, `chore/<slug>`, `release/vX.Y.Z`):
+Never commit directly to `develop` (or `main`). Use a scoped branch (`feat/<slug>`, `fix/<slug>`, `chore/<slug>`, `release/vX.Y.Z`):
 
 ```powershell
 git checkout -b feat/<short-slug>
@@ -58,7 +58,7 @@ git push -u origin <branch-name>
 
 ## Phase 3: Pull Request & Human Review
 
-1. Open a Pull Request targeting `main` (or `develop` for ongoing integration) using `.github/PULL_REQUEST_TEMPLATE.md`.
+1. Open a Pull Request targeting `develop` (primary integration & release branch) using `.github/PULL_REQUEST_TEMPLATE.md`.
 2. Verify `.github/workflows/ci.yml` passes all checks on GitHub Actions.
 3. **Stop and wait for explicit user approval** before merging or tagging.
 
@@ -67,12 +67,12 @@ git push -u origin <branch-name>
 ## Phase 4: Merge (After User Approval)
 
 Once the user approves the PR:
-1. Squash-merge or merge the PR into `main` on GitHub (or locally with `--no-ff` if instructed).
-2. Sync local `main`:
+1. Squash-merge or merge the PR into `develop` on GitHub (or locally with `--no-ff` if instructed).
+2. Sync local `develop`:
 
 ```powershell
-git checkout main
-git pull origin main
+git checkout develop
+git pull origin develop
 ```
 
 ---
@@ -92,7 +92,7 @@ Only run this phase when the user explicitly asks to cut a release version (e.g.
    git add pubspec.yaml CHANGELOG.md
    git commit -m "chore(release): v<X.Y.Z>"
    git tag -a v<X.Y.Z> -m "Release v<X.Y.Z>"
-   git push origin main --follow-tags
+   git push origin develop --follow-tags
    ```
 
 ---

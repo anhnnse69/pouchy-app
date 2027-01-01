@@ -32,10 +32,13 @@
 ---
 
 ## 4. Workspace Rules & Skills (Load On-Demand)
-Installed in `.agents/`:
-- **Ponytail (`DietrichGebert/ponytail`):** `.agents/rules/ponytail.md` + `.agents/skills/ponytail` — minimalist senior-dev discipline against over-engineering.
-- **UI/UX Pro Max (`nextlevelbuilder/ui-ux-pro-max-skill`):** `.agents/skills/ui-ux-pro-max` — searchable design intelligence, palettes, typography, UX & Flutter guidelines.
-- **Pouchy Core:** `.agents/skills/pouchy-core` — Feature-First Clean Architecture conventions and PRD v1.2 financial & security invariants.
+Installed in `.agents/skills/` (see `.agents/skills/README.md`):
+- **Pouchy Core (`pouchy-core`):** PRD v1.2 financial math & security invariants (Int64 money, 2-step Daily Safe-to-Spend, Drift AES-256).
+- **Ponytail (`ponytail`):** Minimalist senior-dev discipline against over-engineering & YAGNI rules.
+- **UI/UX Pro Max (`ui-ux-pro-max`):** Design intelligence, color palettes, typography pairings & Flutter UX guidelines.
+- **Impeccable Design (`impeccable`):** Production-grade UI design system, UX audit, layout hierarchy, color strategy & accessibility checks.
+- **Make Interfaces Feel Better (`make-interfaces-feel-better`):** Micro-interactions, feedback states, surface alignment, tap highlights & polish.
+- **Emil Kowalski's UI Craft (`emil-design`):** Design engineering, motion timing, easing curves, gesture feedback, choreography & mobile native feel.
 
 Also leverage the installed official **Dart and Flutter** plugin skills (`dart-run-static-analysis`, `dart-add-unit-test`, `flutter-add-widget-test`, `flutter-setup-localization`, `flutter-setup-declarative-routing`).
 

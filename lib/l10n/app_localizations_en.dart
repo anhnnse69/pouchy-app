@@ -632,6 +632,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCycleSaved => 'Budget cycle updated!';
 
   @override
+  String get securityAppLockTitle => 'App lock (6-digit PIN)';
+
+  @override
+  String get securityBiometricsTitle => 'Biometric unlock';
+
+  @override
+  String get securityPinSetupTitle => 'Set 6-digit PIN';
+
+  @override
+  String get securityPinVerifyTitle => 'Enter current PIN';
+
+  @override
+  String get securityPinHint => '6-digit PIN';
+
+  @override
+  String get securityPinConfirmHint => 'Confirm 6-digit PIN';
+
+  @override
+  String get securityPinInvalid => 'PIN must be exactly 6 digits';
+
+  @override
+  String get securityPinMismatch => 'PINs do not match';
+
+  @override
+  String get securityPinWrong => 'Incorrect PIN. Try again.';
+
+  @override
+  String get securityPinEnabled => 'App PIN lock enabled!';
+
+  @override
+  String get securityPinDisabled => 'App PIN lock disabled.';
+
+  @override
+  String get securityUnlockTitle => 'Unlock Pouchy';
+
+  @override
+  String get securityUnlockBiometricReason => 'Authenticate to unlock Pouchy';
+
+  @override
+  String get securityUnlockBiometricButton => 'Unlock with Biometrics';
+
+  @override
+  String get securityForgotPinButton => 'Forgot PIN?';
+
+  @override
+  String get securityForgotPinBioReset =>
+      'Verify biometrics to reset PIN with zero data loss';
+
+  @override
+  String get securityForgotPinWipeTitle => 'Wipe local data & reset PIN?';
+
+  @override
+  String get securityForgotPinWipeBody =>
+      'Biometric unlock is off, so resetting PIN requires wiping local data on this device. You can restore from your .pouchy backup afterwards.';
+
+  @override
+  String get securityForgotPinWipeConfirm => 'Wipe & Reset PIN';
+
+  @override
+  String securityBackupReminderNever(int days) {
+    return 'You have not backed up in $days days. Export a .pouchy file now to protect your data.';
+  }
+
+  @override
+  String securityBackupReminderStale(int days) {
+    return 'Last backup was $days days ago. Export a fresh .pouchy backup soon.';
+  }
+
+  @override
   String get errorGenericTitle => 'Something went wrong';
 
   @override

@@ -47,7 +47,11 @@ void main() {
       );
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [appDatabaseProvider.overrideWithValue(db)],
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            pinEnabledProvider.overrideWith((_) async => false),
+            biometricsEnabledProvider.overrideWith((_) async => false),
+          ],
           child: MaterialApp.router(
             routerConfig: router,
             theme: AppTheme.light,

@@ -6,6 +6,7 @@ import 'core/providers/locale_provider.dart';
 import 'core/providers/theme_mode_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/security/presentation/app_security_gate.dart';
 import 'l10n/app_localizations.dart';
 
 /// Root Pouchy application widget.
@@ -24,6 +25,8 @@ class PouchyApp extends ConsumerWidget {
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
       routerConfig: router,
+      builder: (context, child) =>
+          AppSecurityGate(child: child ?? const SizedBox.shrink()),
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

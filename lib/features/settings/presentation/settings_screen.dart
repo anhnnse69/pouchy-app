@@ -25,6 +25,7 @@ import '../../../core/widgets/pouchy_primary_button.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/vnd_currency_field.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../security/presentation/pin_dialog.dart';
 
 /// Warm Organic Paper-Craft Settings tab with scannable 1-line grouped tonal
 /// cards, soft pill switchers, and a tappable Security Details sheet.
@@ -365,6 +366,54 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _togglePinLock(AppLocalizations l10n, bool enable) async {
+    final repo = ref.read(securityRepositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    if (enable) {
+      final pin = await showDialog<String>(
+        context: context,
+        builder: (_) => PinInputDialog(
+          title: l10n.securityPinSetupTitle,
+          requireConfirmation: true,
+        ),
+      );
+      if (pin == null || !mounted) return;
+      await repo.setPin(pin);
+      ref.invalidate(pinEnabledProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.securityPinEnabled)));
+    } else {
+      final currentPin = await showDialog<String>(
+        context: context,
+        builder: (_) => PinInputDialog(
+          title: l10n.securityPinVerifyTitle,
+          requireConfirmation: false,
+        ),
+      );
+      if (currentPin == null || !mounted) return;
+      final ok = await repo.verifyPin(currentPin);
+      if (!mounted) return;
+      if (!ok) {
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(l10n.securityPinWrong),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+        return;
+      }
+      await repo.disablePin();
+      ref.invalidate(pinEnabledProvider);
+      ref.invalidate(biometricsEnabledProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.securityPinDisabled)));
+    }
+  }
+
+  Future<void> _toggleBiometrics(bool enable) async {
+    final repo = ref.read(securityRepositoryProvider);
+    await repo.setBiometricsEnabled(enable);
+    ref.invalidate(biometricsEnabledProvider);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -375,6 +424,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final cycleDay =
         ref.watch(dashboardSnapshotProvider).valueOrNull?.cycleStartDay ?? 1;
     final lastBackupAt = ref.watch(lastBackupAtProvider).valueOrNull;
+    final reminder = ref.watch(backupReminderStatusProvider).valueOrNull;
+    final pinEnabled = ref.watch(pinEnabledProvider).valueOrNull ?? false;
+    final bioEnabled =
+        ref.watch(biometricsEnabledProvider).valueOrNull ?? false;
     final lastBackupText = lastBackupAt == null
         ? l10n.settingsLastBackupNever
         : l10n.settingsLastBackupAt(
@@ -541,12 +594,71 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           title: l10n.settingsBackupSectionTitle,
           subtitle: lastBackupText,
         ),
+        if (reminder != null && reminder.shouldRemind) ...[
+          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: semantics.apricotPanel,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.notifications_active_outlined,
+                  color: semantics.onApricotPanel,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    reminder.isNeverBackedUp
+                        ? l10n.securityBackupReminderNever(reminder.daysElapsed)
+                        : l10n.securityBackupReminderStale(
+                            reminder.daysElapsed,
+                          ),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: semantics.onApricotPanel,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 6),
         PouchyStaggeredReveal(
           index: 3,
           child: Card(
             child: Column(
               children: [
+                SwitchListTile(
+                  secondary: Icon(
+                    Icons.pin_outlined,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(
+                    l10n.securityAppLockTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  value: pinEnabled,
+                  onChanged: (v) => _togglePinLock(l10n, v),
+                ),
+                const Divider(),
+                SwitchListTile(
+                  secondary: Icon(
+                    Icons.fingerprint_rounded,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(
+                    l10n.securityBiometricsTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  value: bioEnabled,
+                  onChanged: pinEnabled ? _toggleBiometrics : null,
+                ),
+                const Divider(),
                 ListTile(
                   leading: Icon(
                     Icons.enhanced_encryption_outlined,

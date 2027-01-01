@@ -736,7 +736,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           child: Column(
             children: [
               Text(
-                l10n.appVersionLabel(l10n.appName, '0.1.0'),
+                l10n.appVersionLabel(l10n.appName, '0.1.1'),
                 style: theme.textTheme.labelMedium,
               ),
               const SizedBox(height: 4),

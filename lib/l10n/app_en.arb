@@ -11,5 +11,274 @@
   "quickAddLabel": "Quick Add",
   "safeToSpendToday": "Safe to spend today",
   "privacyToggleTooltip": "Toggle balance visibility",
-  "comingSoonPlaceholder": "Module ready for implementation"
+  "onboardingTitle": "Welcome to Pouchy",
+  "onboardingPrivacyNotice": "Your data stays on your device. No bank linking. Back up periodically to avoid losing data when switching phones.",
+  "onboardingSelectPersona": "Choose your starter setup",
+  "personaStudentTitle": "Student",
+  "personaStudentSubtitle": "Weekly-friendly view, rent, food, and an emergency buffer jar.",
+  "personaOfficeTitle": "Office Worker (50/30/20)",
+  "personaOfficeSubtitle": "Auto-suggests 50% Needs, 30% Wants, 20% Savings from your monthly income.",
+  "personaFreelancerTitle": "Freelancer",
+  "personaFreelancerSubtitle": "Project income, tools, and net cashflow focus.",
+  "onboardingIncomeLabel": "Expected monthly income (VND)",
+  "onboardingBudgetLabel": "Monthly spending budget (VND)",
+  "onboardingCycleDayLabel": "Cycle start day (1–31)",
+  "onboardingSplitPreview": "Suggested spending budget (80%): {amount}",
+  "@onboardingSplitPreview": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingSplitDetail": "Needs: {needs} · Wants: {wants} · Savings: {savings}",
+  "@onboardingSplitDetail": {
+    "placeholders": {
+      "needs": {
+        "type": "String"
+      },
+      "wants": {
+        "type": "String"
+      },
+      "savings": {
+        "type": "String"
+      }
+    }
+  },
+  "onboardingStartButton": "Start using Pouchy",
+  "onboardingCycleDay1": "Day 1 (Start of month)",
+  "onboardingCycleDay5": "Day 5 (Payday)",
+  "onboardingCycleDay15": "Day 15 (Mid-month)",
+  "onboardingCycleDayCustom": "Custom...",
+  "onboardingCycleDayPicked": "Day {day}",
+  "@onboardingCycleDayPicked": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingCycleDaySheetTitle": "Choose cycle start day",
+  "onboardingCycleDayMonthly": "Day {day} every month",
+  "@onboardingCycleDayMonthly": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmAction": "Confirm",
+  "cancelAction": "Cancel",
+  "deleteAction": "Delete",
+  "retryAction": "Retry",
+  "viewAllAction": "View all",
+  "validationInvalidAmount": "Please enter a valid positive amount",
+  "currencySymbolVnd": "đ",
+  "amountMillionShort": "{count}M",
+  "@amountMillionShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txQuickMultiplyThousand": "000",
+  "txQuickAddThousand": "+{count}k",
+  "@txQuickAddThousand": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageVietnamese": "Tiếng Việt",
+  "languageEnglish": "English",
+  "appVersionLabel": "{appName} v{version}",
+  "@appVersionLabel": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSetupCtaTitle": "Set up your Pouchy notebook",
+  "homeSetupCtaSubtitle": "Choose a starter template and monthly budget in 10 seconds.",
+  "homeSetupCtaButton": "Start setup",
+  "homeRemainingDays": "{days} days left in cycle",
+  "@homeRemainingDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCycleProgress": "Spent {spent} / {budget}",
+  "@homeCycleProgress": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOverToday": "Over today''s limit by {amount}",
+  "@homeOverToday": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeProjectedOverCycle": "Projected over cycle by {amount}",
+  "@homeProjectedOverCycle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOverCycle": "Over cycle budget by {amount}",
+  "@homeOverCycle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeQuickPresetsTitle": "1-Tap Presets",
+  "homeJarsProgressTitle": "Savings Jars Progress",
+  "homeRecentTransactionsTitle": "Recent transactions",
+  "homeNoTransactions": "No transactions yet. Tap + or a preset above to log in 3 seconds.",
+  "transactionDeleted": "Transaction deleted",
+  "undoAction": "Undo",
+  "txTypeAll": "All",
+  "txTypeExpense": "Expense",
+  "txTypeIncome": "Income",
+  "txTypeTransfer": "Transfer",
+  "txTypeJarDeposit": "Jar deposit",
+  "txTypeJarWithdraw": "Jar withdraw",
+  "txAmountLabel": "Amount (VND)",
+  "txNoteLabel": "Note (optional)",
+  "txWalletLabel": "Wallet",
+  "txToWalletLabel": "Destination wallet",
+  "txCategoryLabel": "Category",
+  "txDateLabel": "Transaction date",
+  "txDateToday": "Today",
+  "txDateYesterday": "Yesterday",
+  "txDateOther": "Pick date...",
+  "txEditTitle": "Edit transaction",
+  "txDeleteConfirmTitle": "Confirm delete",
+  "txDeleteConfirmMessage": "Are you sure you want to delete this transaction?",
+  "saveButton": "Save",
+  "historySearchHint": "Search notes, categories...",
+  "historyFilterCurrentCycle": "This cycle",
+  "historyFilterAllTime": "All time",
+  "historyFilterAllCategories": "All categories",
+  "historyEmptyTitle": "No transactions",
+  "historyEmptySearch": "No transactions match your current filters.",
+  "walletsSectionTitle": "Virtual Wallets",
+  "jarsSectionTitle": "Savings Jars",
+  "walletRealBalance": "Real",
+  "walletReservedBalance": "In Jars",
+  "walletAvailableBalance": "Available",
+  "jarProgressTarget": "Target {target}",
+  "@jarProgressTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsEmptyTitle": "No report data yet",
+  "reportsEmptyMessage": "Log transactions to view spending breakdown and 50/30/20 budget allocation.",
+  "reportsTotalIncome": "Total Income",
+  "reportsTotalExpense": "Total Expense",
+  "reportsNetCashflow": "Net Cashflow",
+  "reportsBudgetProgressTitle": "Cycle Budget Progress",
+  "reportsBudgetUsedPct": "{pct}% of cycle budget used",
+  "@reportsBudgetUsedPct": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsBucketSectionTitle": "Actual 50 / 30 / 20 Split",
+  "reportsBucketSectionSubtitle": "Calculated from Needs, Wants, and Savings Jar deposits in this cycle",
+  "reportsBucketNeeds": "Needs (50%)",
+  "reportsBucketNeedsDesc": "Housing, food, bills, transport",
+  "reportsBucketWants": "Wants (30%)",
+  "reportsBucketWantsDesc": "Coffee, dining out, leisure, shopping",
+  "reportsBucketSavings": "Savings & Jars (20%)",
+  "reportsBucketSavingsDesc": "Piggy drops and emergency jars",
+  "reportsCategorySectionTitle": "Spending by Category",
+  "reportsCategorySectionSubtitle": "Top spending categories in this cycle",
+  "reportsCategoryEmpty": "No expense categories recorded in this cycle yet.",
+  "reportsTrendTitle": "Recent Income / Expense Trend",
+  "reportsTrendSubtitle": "Daily cashflow comparison across active days",
+  "settingsSecurityTitle": "100% On-Device Storage",
+  "settingsSecurityDesc": "AES-256 encrypted (SQLite3MultipleCiphers). No bank linking.",
+  "settingsAppearanceTitle": "Appearance & Language",
+  "settingsAppearanceSubtitle": "Customize light/dark mode and display language",
+  "settingsThemeModeLabel": "Theme mode",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsLanguageLabel": "Language",
+  "settingsCycleSectionTitle": "Cycle & Budget",
+  "settingsCycleSectionSubtitle": "Adjust your monthly budget or cycle start day",
+  "settingsEditCycleTitle": "Edit budget & cycle start day",
+  "settingsEditCycleSubtitle": "Current cycle starts on day {day}",
+  "@settingsEditCycleSubtitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsRerunOnboardingTitle": "Change starter template (Onboarding)",
+  "settingsRerunOnboardingSubtitle": "Re-select Student, Office 50/30/20, or Freelancer setup.",
+  "settingsBackupSectionTitle": "Security & Local Backup",
+  "settingsBackupSectionSubtitle": "Export and restore local .pouchy backups on your device",
+  "settingsExportTitle": "Export local backup (.pouchy)",
+  "settingsExportSubtitle": "Save an encrypted backup copy to the app documents folder.",
+  "settingsImportTitle": "Restore from backup file",
+  "settingsImportSubtitle": "Restore from the latest .pouchy backup with rollback protection.",
+  "settingsImportConfirmTitle": "Restore data",
+  "settingsImportConfirmMessage": "This replaces current local data with the backup file. Continue?",
+  "settingsImportConfirmAction": "Restore",
+  "settingsExportSuccess": "Backup exported successfully:\n{path}",
+  "@settingsExportSuccess": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsExportError": "Backup export failed: {error}",
+  "@settingsExportError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsImportNoFile": "No .pouchy backup file found on device.",
+  "settingsImportSuccess": "Data restored successfully!",
+  "settingsImportError": "Restore failed: {error}",
+  "@settingsImportError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCycleSaved": "Budget cycle updated!",
+  "errorGenericTitle": "Something went wrong",
+  "splashTagline": "Calm saving · Effortless tracking"
 }

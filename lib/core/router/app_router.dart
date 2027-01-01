@@ -2,15 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/dashboard/presentation/home_screen.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
+import '../../features/reports/presentation/reports_screen.dart';
+import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/transactions/presentation/quick_add_sheet.dart';
+import '../../features/transactions/presentation/transactions_history_screen.dart';
+import '../../features/wallets/presentation/wallets_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../providers/privacy_provider.dart';
-import '../widgets/amount_text.dart';
+import '../widgets/pouchy_avatar.dart';
+import '../widgets/pouchy_motion.dart';
 
-/// Declarative GoRouter with a 4-tab persistent navigation shell.
+/// Declarative GoRouter with startup splash, onboarding, history, and 4-tab shell.
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/home',
+    initialLocation: '/',
     routes: [
+      GoRoute(path: '/', builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: '/onboarding',
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/history',
+        builder: (context, state) => const TransactionHistoryScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             _PouchyShell(navigationShell: navigationShell),
@@ -19,7 +37,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/home',
-                builder: (context, state) => const _HomePlaceholderScreen(),
+                builder: (context, state) => const HomeScreen(),
               ),
             ],
           ),
@@ -27,9 +45,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/wallets',
-                builder: (context, state) => const _SectionPlaceholder(
-                  icon: Icons.account_balance_wallet_outlined,
-                ),
+                builder: (context, state) => const WalletsScreen(),
               ),
             ],
           ),
@@ -37,8 +53,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/reports',
-                builder: (context, state) =>
-                    const _SectionPlaceholder(icon: Icons.pie_chart_outline),
+                builder: (context, state) => const ReportsScreen(),
               ),
             ],
           ),
@@ -46,8 +61,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/settings',
-                builder: (context, state) =>
-                    const _SectionPlaceholder(icon: Icons.settings_outlined),
+                builder: (context, state) => const SettingsScreen(),
               ),
             ],
           ),
@@ -57,40 +71,42 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class _PouchyShell extends ConsumerWidget {
+class _PouchyShell extends StatelessWidget {
   const _PouchyShell({required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isPrivate = ref.watch(privacyModeProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appName),
-        actions: [
-          IconButton(
-            tooltip: l10n.privacyToggleTooltip,
-            onPressed: () => ref.read(privacyModeProvider.notifier).toggle(),
-            icon: Icon(
-              isPrivate
-                  ? Icons.visibility_off_outlined
-                  : Icons.visibility_outlined,
+        title: Row(
+          children: [
+            const ExcludeSemantics(child: PouchyAvatar(size: 32)),
+            const SizedBox(width: 10),
+            Text(
+              l10n.appName,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-          ),
-        ],
+          ],
+        ),
+        actions: [_PrivacyToggleButton(tooltip: l10n.privacyToggleTooltip)],
       ),
-      body: navigationShell,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: navigationShell,
+        ),
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.quickAddLabel,
-        onPressed: () {
-          // shortcut: placeholder until Quick Add bottom sheet is implemented.
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.quickAddLabel)));
-        },
+        onPressed: () => showModalBottomSheet<void>(
+          context: context,
+          isScrollControlled: true,
+          builder: (_) => const QuickAddSheet(),
+        ),
         child: const Icon(Icons.add),
       ),
       bottomNavigationBar: NavigationBar(
@@ -126,54 +142,28 @@ class _PouchyShell extends ConsumerWidget {
   }
 }
 
-class _HomePlaceholderScreen extends StatelessWidget {
-  const _HomePlaceholderScreen();
+/// Isolated privacy toggle so toggling balance masking never rebuilds the shell.
+class _PrivacyToggleButton extends ConsumerWidget {
+  const _PrivacyToggleButton({required this.tooltip});
+
+  final String tooltip;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isPrivate = ref.watch(privacyModeProvider);
+    final duration = PouchyMotion.resolve(context, PouchyMotion.fast);
 
-    return Center(
-      child: Card(
-        margin: const EdgeInsets.all(24),
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l10n.safeToSpendToday, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 8),
-              AmountText(
-                0,
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: () => ref.read(privacyModeProvider.notifier).toggle(),
+      icon: AnimatedSwitcher(
+        duration: duration,
+        switchInCurve: PouchyMotion.easeOut,
+        switchOutCurve: PouchyMotion.easeOut,
+        child: Icon(
+          isPrivate ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+          key: ValueKey(isPrivate),
         ),
-      ),
-    );
-  }
-}
-
-class _SectionPlaceholder extends StatelessWidget {
-  const _SectionPlaceholder({required this.icon});
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 48, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(height: 12),
-          Text(l10n.comingSoonPlaceholder),
-        ],
       ),
     );
   }

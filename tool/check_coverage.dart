@@ -79,7 +79,8 @@ bool _isExcluded(String p) =>
 bool _isMandatory100(String p) =>
     p.startsWith('lib/core/utils/') ||
     p.startsWith('lib/core/database/') ||
-    p.contains('/domain/');
+    p.contains('/domain/') ||
+    p.contains('/data/');
 
 Map<String, (int hit, int found)> _parseLcov(List<String> lines) {
   final result = <String, (int, int)>{};

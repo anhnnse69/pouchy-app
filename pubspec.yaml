@@ -28,6 +28,7 @@ dev_dependencies:
   coverage: ^1.15.0
   drift_dev: ">=2.32.0 <2.35.0"
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 hooks:
   user_defines:
@@ -37,3 +38,13 @@ hooks:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/images/pouchy_logo.png
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/pouchy_logo.png"
+  adaptive_icon_background: "#124B5B"
+  adaptive_icon_foreground: "assets/images/pouchy_logo.png"
+  remove_alpha_ios: true

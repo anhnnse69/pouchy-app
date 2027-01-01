@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/budgets/domain/budget_period_calculator.dart';
 import '../../features/dashboard/domain/daily_safe_to_spend.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
+import '../../features/security/data/security_repository.dart';
+import '../../features/security/domain/backup_reminder_policy.dart';
 import '../../features/subscriptions/data/subscription_repository.dart';
 import '../../features/transactions/data/transaction_repository.dart';
 import '../../features/wallets/data/wallet_checkin_repository.dart';
@@ -57,6 +59,60 @@ final localFileBackupServiceProvider = Provider<LocalFileBackupService>(
 final lastBackupAtProvider = FutureProvider<DateTime?>(
   (ref) => ref.watch(localFileBackupServiceProvider).getLastBackupAt(),
 );
+
+final securityRepositoryProvider = Provider<SecurityRepository>(
+  (ref) => SecurityRepository(
+    store: SecureStorageKeyValueStore(),
+    biometrics: LocalAuthBiometricAuthenticator(),
+  ),
+);
+
+final pinEnabledProvider = FutureProvider<bool>(
+  (ref) => ref.watch(securityRepositoryProvider).isPinEnabled(),
+);
+
+final biometricsEnabledProvider = FutureProvider<bool>(
+  (ref) => ref.watch(securityRepositoryProvider).isBiometricsEnabled(),
+);
+
+final backupReminderStatusProvider = FutureProvider<BackupReminderStatus>((
+  ref,
+) async {
+  const firstLaunchKey = 'first_launch_at';
+  final db = ref.watch(appDatabaseProvider);
+  final now = DateTime.now().toUtc();
+
+  final existing = await (db.select(
+    db.appSettings,
+  )..where((t) => t.key.equals(firstLaunchKey))).getSingleOrNull();
+
+  DateTime firstLaunchAt;
+  if (existing == null || int.tryParse(existing.value) == null) {
+    firstLaunchAt = now;
+    final ms = now.millisecondsSinceEpoch;
+    await db
+        .into(db.appSettings)
+        .insertOnConflictUpdate(
+          AppSettingsCompanion.insert(
+            key: firstLaunchKey,
+            value: ms.toString(),
+            updatedAt: ms,
+          ),
+        );
+  } else {
+    firstLaunchAt = DateTime.fromMillisecondsSinceEpoch(
+      int.parse(existing.value),
+      isUtc: true,
+    );
+  }
+
+  final lastBackupAt = await ref.watch(lastBackupAtProvider.future);
+  return BackupReminderPolicy.evaluate(
+    now: now,
+    firstLaunchAt: firstLaunchAt,
+    lastBackupAt: lastBackupAt,
+  );
+});
 
 final onboardingCompletedProvider = FutureProvider<bool>(
   (ref) => ref.watch(onboardingRepositoryProvider).isCompleted(),

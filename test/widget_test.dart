@@ -7,6 +7,23 @@ import 'package:pouchy_app/core/database/app_database.dart';
 import 'package:pouchy_app/core/database/database_provider.dart';
 import 'package:pouchy_app/core/utils/money_format.dart';
 import 'package:pouchy_app/features/dashboard/domain/daily_safe_to_spend.dart';
+import 'package:pouchy_app/features/security/data/security_repository.dart';
+
+final class _FakeStore implements SecurityKeyValueStore {
+  @override
+  Future<void> delete(String key) async {}
+  @override
+  Future<String?> read(String key) async => null;
+  @override
+  Future<void> write(String key, String value) async {}
+}
+
+final class _FakeBio implements BiometricAuthenticator {
+  @override
+  Future<bool> authenticate(String localizedReason) async => false;
+  @override
+  Future<bool> isAvailable() async => false;
+}
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
@@ -40,6 +57,9 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            securityRepositoryProvider.overrideWithValue(
+              SecurityRepository(store: _FakeStore(), biometrics: _FakeBio()),
+            ),
             onboardingCompletedProvider.overrideWith((_) async => true),
             dashboardSnapshotProvider.overrideWith((_) async => sampleSnapshot),
             quickPresetsProvider.overrideWith(

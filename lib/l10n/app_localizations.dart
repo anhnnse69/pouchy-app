@@ -1196,6 +1196,132 @@ abstract class AppLocalizations {
   /// **'Budget cycle updated!'**
   String get settingsCycleSaved;
 
+  /// No description provided for @securityAppLockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock (6-digit PIN)'**
+  String get securityAppLockTitle;
+
+  /// No description provided for @securityBiometricsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric unlock'**
+  String get securityBiometricsTitle;
+
+  /// No description provided for @securityPinSetupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set 6-digit PIN'**
+  String get securityPinSetupTitle;
+
+  /// No description provided for @securityPinVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter current PIN'**
+  String get securityPinVerifyTitle;
+
+  /// No description provided for @securityPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit PIN'**
+  String get securityPinHint;
+
+  /// No description provided for @securityPinConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm 6-digit PIN'**
+  String get securityPinConfirmHint;
+
+  /// No description provided for @securityPinInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN must be exactly 6 digits'**
+  String get securityPinInvalid;
+
+  /// No description provided for @securityPinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'PINs do not match'**
+  String get securityPinMismatch;
+
+  /// No description provided for @securityPinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect PIN. Try again.'**
+  String get securityPinWrong;
+
+  /// No description provided for @securityPinEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'App PIN lock enabled!'**
+  String get securityPinEnabled;
+
+  /// No description provided for @securityPinDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'App PIN lock disabled.'**
+  String get securityPinDisabled;
+
+  /// No description provided for @securityUnlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Pouchy'**
+  String get securityUnlockTitle;
+
+  /// No description provided for @securityUnlockBiometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticate to unlock Pouchy'**
+  String get securityUnlockBiometricReason;
+
+  /// No description provided for @securityUnlockBiometricButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Biometrics'**
+  String get securityUnlockBiometricButton;
+
+  /// No description provided for @securityForgotPinButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN?'**
+  String get securityForgotPinButton;
+
+  /// No description provided for @securityForgotPinBioReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify biometrics to reset PIN with zero data loss'**
+  String get securityForgotPinBioReset;
+
+  /// No description provided for @securityForgotPinWipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe local data & reset PIN?'**
+  String get securityForgotPinWipeTitle;
+
+  /// No description provided for @securityForgotPinWipeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric unlock is off, so resetting PIN requires wiping local data on this device. You can restore from your .pouchy backup afterwards.'**
+  String get securityForgotPinWipeBody;
+
+  /// No description provided for @securityForgotPinWipeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Wipe & Reset PIN'**
+  String get securityForgotPinWipeConfirm;
+
+  /// No description provided for @securityBackupReminderNever.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not backed up in {days} days. Export a .pouchy file now to protect your data.'**
+  String securityBackupReminderNever(int days);
+
+  /// No description provided for @securityBackupReminderStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup was {days} days ago. Export a fresh .pouchy backup soon.'**
+  String securityBackupReminderStale(int days);
+
   /// No description provided for @errorGenericTitle.
   ///
   /// In en, this message translates to:

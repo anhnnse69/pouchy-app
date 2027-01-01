@@ -338,6 +338,41 @@
     }
   },
   "settingsCycleSaved": "Budget cycle updated!",
+  "securityAppLockTitle": "App lock (6-digit PIN)",
+  "securityBiometricsTitle": "Biometric unlock",
+  "securityPinSetupTitle": "Set 6-digit PIN",
+  "securityPinVerifyTitle": "Enter current PIN",
+  "securityPinHint": "6-digit PIN",
+  "securityPinConfirmHint": "Confirm 6-digit PIN",
+  "securityPinInvalid": "PIN must be exactly 6 digits",
+  "securityPinMismatch": "PINs do not match",
+  "securityPinWrong": "Incorrect PIN. Try again.",
+  "securityPinEnabled": "App PIN lock enabled!",
+  "securityPinDisabled": "App PIN lock disabled.",
+  "securityUnlockTitle": "Unlock Pouchy",
+  "securityUnlockBiometricReason": "Authenticate to unlock Pouchy",
+  "securityUnlockBiometricButton": "Unlock with Biometrics",
+  "securityForgotPinButton": "Forgot PIN?",
+  "securityForgotPinBioReset": "Verify biometrics to reset PIN with zero data loss",
+  "securityForgotPinWipeTitle": "Wipe local data & reset PIN?",
+  "securityForgotPinWipeBody": "Biometric unlock is off, so resetting PIN requires wiping local data on this device. You can restore from your .pouchy backup afterwards.",
+  "securityForgotPinWipeConfirm": "Wipe & Reset PIN",
+  "securityBackupReminderNever": "You have not backed up in {days} days. Export a .pouchy file now to protect your data.",
+  "@securityBackupReminderNever": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "securityBackupReminderStale": "Last backup was {days} days ago. Export a fresh .pouchy backup soon.",
+  "@securityBackupReminderStale": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "errorGenericTitle": "Something went wrong",
   "splashTagline": "Calm saving · Effortless tracking"
 }

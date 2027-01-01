@@ -631,6 +631,76 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCycleSaved => 'Đã cập nhật chu kỳ ngân sách!';
 
   @override
+  String get securityAppLockTitle => 'Khóa ứng dụng (PIN 6 số)';
+
+  @override
+  String get securityBiometricsTitle => 'Mở khóa sinh trắc học';
+
+  @override
+  String get securityPinSetupTitle => 'Đặt mã PIN 6 số';
+
+  @override
+  String get securityPinVerifyTitle => 'Nhập mã PIN hiện tại';
+
+  @override
+  String get securityPinHint => 'Mã PIN 6 chữ số';
+
+  @override
+  String get securityPinConfirmHint => 'Nhập lại mã PIN 6 số';
+
+  @override
+  String get securityPinInvalid => 'Mã PIN phải gồm đúng 6 chữ số';
+
+  @override
+  String get securityPinMismatch => 'Mã PIN nhập lại không khớp';
+
+  @override
+  String get securityPinWrong => 'Sai mã PIN. Vui lòng thử lại.';
+
+  @override
+  String get securityPinEnabled => 'Đã bật khóa mã PIN!';
+
+  @override
+  String get securityPinDisabled => 'Đã tắt khóa mã PIN.';
+
+  @override
+  String get securityUnlockTitle => 'Mở khóa Pouchy';
+
+  @override
+  String get securityUnlockBiometricReason =>
+      'Xác thực sinh trắc học để mở Pouchy';
+
+  @override
+  String get securityUnlockBiometricButton => 'Mở bằng vân tay / FaceID';
+
+  @override
+  String get securityForgotPinButton => 'Quên mã PIN?';
+
+  @override
+  String get securityForgotPinBioReset =>
+      'Xác thực sinh trắc học để đổi PIN mà không mất dữ liệu';
+
+  @override
+  String get securityForgotPinWipeTitle => 'Xóa dữ liệu cục bộ & đặt lại PIN?';
+
+  @override
+  String get securityForgotPinWipeBody =>
+      'Sinh trắc học đang tắt nên đặt lại PIN sẽ xóa dữ liệu trên máy này. Bạn có thể khôi phục lại từ file sao lưu .pouchy sau đó.';
+
+  @override
+  String get securityForgotPinWipeConfirm => 'Xóa dữ liệu & Đặt lại PIN';
+
+  @override
+  String securityBackupReminderNever(int days) {
+    return 'Bạn đã dùng $days ngày nhưng chưa sao lưu. Hãy xuất file .pouchy ngay để bảo vệ dữ liệu.';
+  }
+
+  @override
+  String securityBackupReminderStale(int days) {
+    return 'Bản sao lưu gần nhất đã quá $days ngày. Hãy xuất bản .pouchy mới.';
+  }
+
+  @override
   String get errorGenericTitle => 'Đã xảy ra lỗi';
 
   @override

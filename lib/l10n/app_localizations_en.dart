@@ -337,6 +337,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletAvailableBalance => 'Available';
 
   @override
+  String get walletCheckinAction => 'Balance check-in';
+
+  @override
+  String walletCheckinTitle(String wallet) {
+    return 'Balance check-in: $wallet';
+  }
+
+  @override
+  String get walletCheckinLedgerLabel => 'Current ledger real balance';
+
+  @override
+  String get walletCheckinActualLabel => 'Actual balance right now (VND)';
+
+  @override
+  String get walletCheckinMatched =>
+      'Matches ledger — checkpoint will be recorded with no adjustment.';
+
+  @override
+  String get walletCheckinFirstNotice =>
+      'First check-in adjusts balance only (no fake expenses).';
+
+  @override
+  String get walletCheckinOptionBundled => 'Record as bundled daily expense';
+
+  @override
+  String get walletCheckinOptionAdjust =>
+      'Adjust balance only (excluded from reports)';
+
+  @override
+  String get walletCheckinOptionIncome => 'Record as forgotten income';
+
+  @override
+  String get walletCheckinSaved => 'Wallet balance checked in!';
+
+  @override
+  String get subscriptionsSectionTitle => 'Fixed Bills & Subscriptions';
+
+  @override
+  String get subscriptionsAddAction => '+ Add bill';
+
+  @override
+  String get subscriptionsEmpty =>
+      'No recurring bills yet. Add rent, Netflix, or 4G to reserve them automatically.';
+
+  @override
+  String get subscriptionsConfirmAction => 'Confirm paid';
+
+  @override
+  String get subscriptionsSkipAction => 'Skip';
+
+  @override
+  String get subscriptionsAddTitle => 'Add recurring bill';
+
+  @override
+  String get subscriptionsNameLabel => 'Service / Bill name';
+
+  @override
+  String get subscriptionsDayLabel => 'Billing day (1–31)';
+
+  @override
+  String get subscriptionsSaved => 'Recurring bill added!';
+
+  @override
   String jarProgressTarget(String target) {
     return 'Target $target';
   }
@@ -465,21 +528,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBackupSectionSubtitle =>
-      'Export and restore local .pouchy backups on your device';
+      'Export and restore portable .pouchy backups across any OS';
 
   @override
-  String get settingsExportTitle => 'Export local backup (.pouchy)';
+  String get settingsLastBackupNever =>
+      'Not backed up yet — export a .pouchy file to keep your data safe';
+
+  @override
+  String settingsLastBackupAt(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get settingsExportTitle => 'Export encrypted backup (.pouchy)';
 
   @override
   String get settingsExportSubtitle =>
-      'Save an encrypted backup copy to the app documents folder.';
+      'Password-protected E2EE file usable on Android, iOS, and Desktop.';
 
   @override
-  String get settingsImportTitle => 'Restore from backup file';
+  String get settingsExportJsonTitle => 'Export plain JSON (unencrypted)';
+
+  @override
+  String get settingsExportJsonWarningTitle => 'Unencrypted JSON warning';
+
+  @override
+  String get settingsExportJsonWarningBody =>
+      'This JSON file is NOT encrypted — anyone with the file can read your spending data. Store it safely or use .pouchy instead.';
+
+  @override
+  String get settingsExportCsvTitle =>
+      'Export transactions CSV (Excel / Sheets)';
+
+  @override
+  String get settingsImportTitle => 'Restore from backup (.pouchy / .json)';
 
   @override
   String get settingsImportSubtitle =>
-      'Restore from the latest .pouchy backup with rollback protection.';
+      'Pick a backup file with atomic rollback safety.';
+
+  @override
+  String get settingsBackupPasswordExportTitle => 'Set backup password';
+
+  @override
+  String get settingsBackupPasswordImportTitle => 'Enter backup password';
+
+  @override
+  String get settingsBackupPasswordHint => 'Backup password';
+
+  @override
+  String get settingsBackupPasswordConfirmHint => 'Confirm password';
+
+  @override
+  String get settingsBackupPasswordEmpty => 'Password cannot be empty';
+
+  @override
+  String get settingsBackupPasswordMismatch => 'Passwords do not match';
 
   @override
   String get settingsImportConfirmTitle => 'Restore data';
@@ -502,10 +606,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsImportNoFile => 'No .pouchy backup file found on device.';
+  String get settingsImportNoFile => 'No backup file selected.';
 
   @override
   String get settingsImportSuccess => 'Data restored successfully!';
+
+  @override
+  String get settingsImportWrongPassword =>
+      'Incorrect password or corrupted .pouchy file.';
+
+  @override
+  String get settingsImportInvalidFormat =>
+      'Selected file is not a valid Pouchy backup.';
+
+  @override
+  String get settingsImportUnsupportedVersion =>
+      'This backup was created by a newer version of Pouchy.';
 
   @override
   String settingsImportError(String error) {

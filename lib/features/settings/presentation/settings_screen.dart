@@ -1,16 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
-import '../../../core/backup/local_file_backup_service.dart';
+import '../../../core/backup/backup_models.dart';
 import '../../../core/database/database_provider.dart';
-import '../../../core/database/db_key_store.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/providers/theme_mode_provider.dart';
 import '../../../core/theme/pouchy_semantic_colors.dart';
@@ -97,20 +99,144 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  Future<void> _exportBackup(AppLocalizations l10n) async {
+  Future<String?> _askBackupPassword({
+    required AppLocalizations l10n,
+    required bool requireConfirmation,
+  }) {
+    return showDialog<String>(
+      context: context,
+      builder: (_) => _BackupPasswordDialog(
+        title: requireConfirmation
+            ? l10n.settingsBackupPasswordExportTitle
+            : l10n.settingsBackupPasswordImportTitle,
+        requireConfirmation: requireConfirmation,
+      ),
+    );
+  }
+
+  Future<void> _shareExportedFile(File file) async {
+    await Share.shareXFiles([XFile(file.path)]);
+  }
+
+  Future<void> _exportEncryptedBackup(AppLocalizations l10n) async {
+    final password = await _askBackupPassword(
+      l10n: l10n,
+      requireConfirmation: true,
+    );
+    if (password == null || !mounted) return;
+
     setState(() => _exporting = true);
     try {
       unawaited(HapticFeedback.mediumImpact());
-      final backupService = LocalFileBackupService(SecureDbKeyStore());
-      final docsDir = await getApplicationDocumentsDirectory();
+      final service = ref.read(localFileBackupServiceProvider);
+      final dir = await getTemporaryDirectory();
       final target = File(
         p.join(
-          docsDir.path,
+          dir.path,
           'pouchy_backup_${DateTime.now().millisecondsSinceEpoch}.pouchy',
         ),
       );
 
-      await backupService.exportBackupToFile(target);
+      await service.exportEncryptedPouchy(
+        destination: target,
+        password: password,
+      );
+      ref.invalidate(lastBackupAtProvider);
+      await _shareExportedFile(target);
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.settingsExportSuccess(target.path)),
+          duration: const Duration(seconds: 4),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.settingsExportError(e.toString())),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _exportPlainJsonBackup(AppLocalizations l10n) async {
+    final confirm =
+        await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l10n.settingsExportJsonWarningTitle),
+            content: Text(l10n.settingsExportJsonWarningBody),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(l10n.cancelAction),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(l10n.confirmAction),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirm || !mounted) return;
+
+    setState(() => _exporting = true);
+    try {
+      unawaited(HapticFeedback.mediumImpact());
+      final service = ref.read(localFileBackupServiceProvider);
+      final dir = await getTemporaryDirectory();
+      final target = File(
+        p.join(
+          dir.path,
+          'pouchy_backup_${DateTime.now().millisecondsSinceEpoch}.json',
+        ),
+      );
+
+      await service.exportPlainJson(destination: target);
+      ref.invalidate(lastBackupAtProvider);
+      await _shareExportedFile(target);
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.settingsExportSuccess(target.path)),
+          duration: const Duration(seconds: 4),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.settingsExportError(e.toString())),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
+  Future<void> _exportCsv(AppLocalizations l10n) async {
+    setState(() => _exporting = true);
+    try {
+      unawaited(HapticFeedback.mediumImpact());
+      final service = ref.read(localFileBackupServiceProvider);
+      final dir = await getTemporaryDirectory();
+      final target = File(
+        p.join(
+          dir.path,
+          'pouchy_transactions_${DateTime.now().millisecondsSinceEpoch}.csv',
+        ),
+      );
+
+      await service.exportCsv(destination: target);
+      await _shareExportedFile(target);
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -133,6 +259,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _importBackup(AppLocalizations l10n) async {
+    final picked = await FilePicker.platform.pickFiles(type: FileType.any);
+    final pickedPath = picked?.files.single.path;
+    if (pickedPath == null || !mounted) {
+      if (mounted && picked != null) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.settingsImportNoFile)));
+      }
+      return;
+    }
+
+    final isPlainJson = pickedPath.toLowerCase().endsWith('.json');
+    String? password;
+    if (!isPlainJson) {
+      password = await _askBackupPassword(
+        l10n: l10n,
+        requireConfirmation: false,
+      );
+      if (password == null || !mounted) return;
+    }
+
     final confirm =
         await showDialog<bool>(
           context: context,
@@ -152,55 +299,60 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
         ) ??
         false;
-
-    if (!confirm) return;
+    if (!confirm || !mounted) return;
 
     setState(() => _importing = true);
     try {
       unawaited(HapticFeedback.mediumImpact());
-      final backupService = LocalFileBackupService(SecureDbKeyStore());
-      final docsDir = await getApplicationDocumentsDirectory();
-
-      final backupFiles = docsDir
-          .listSync()
-          .whereType<File>()
-          .where((f) => f.path.endsWith('.pouchy'))
-          .toList();
-
-      if (backupFiles.isEmpty) {
-        if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.settingsImportNoFile)));
-        return;
+      final service = ref.read(localFileBackupServiceProvider);
+      final source = File(pickedPath);
+      if (isPlainJson) {
+        await service.importPlainJson(source: source);
+      } else {
+        await service.importEncryptedPouchy(
+          source: source,
+          password: password!,
+        );
       }
 
-      backupFiles.sort(
-        (a, b) => b.lastModifiedSync().compareTo(a.lastModifiedSync()),
-      );
-      final latestBackup = backupFiles.first;
-
-      await ref.read(appDatabaseProvider).close();
-      final success = await backupService.importBackupFromFile(latestBackup);
-      ref.invalidate(appDatabaseProvider);
       ref.invalidate(onboardingCompletedProvider);
       ref.invalidate(dashboardSnapshotProvider);
       ref.invalidate(recentTransactionsProvider);
       ref.invalidate(allTransactionsProvider);
+      ref.invalidate(quickPresetsProvider);
       ref.invalidate(activeWalletsProvider);
+      ref.invalidate(activeCategoriesProvider);
       ref.invalidate(activeJarsProvider);
+      ref.invalidate(walletBalancesProvider);
+      ref.invalidate(jarBalancesProvider);
+      ref.invalidate(lastBackupAtProvider);
 
       if (!mounted) return;
-      if (success) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(l10n.settingsImportSuccess),
-            duration: const Duration(seconds: 4),
-          ),
-        );
-      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.settingsImportSuccess),
+          duration: const Duration(seconds: 4),
+        ),
+      );
+    } on BackupException catch (e) {
+      if (!mounted) return;
+      final message = switch (e.code) {
+        BackupErrorCode.wrongPasswordOrCorrupted =>
+          l10n.settingsImportWrongPassword,
+        BackupErrorCode.invalidFormat ||
+        BackupErrorCode.checksumMismatch => l10n.settingsImportInvalidFormat,
+        BackupErrorCode.unsupportedVersion =>
+          l10n.settingsImportUnsupportedVersion,
+        BackupErrorCode.emptyPassword => l10n.settingsBackupPasswordEmpty,
+        BackupErrorCode.fileNotFound => l10n.settingsImportNoFile,
+      };
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
     } catch (e) {
-      ref.invalidate(appDatabaseProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -222,6 +374,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final locale = ref.watch(localeProvider);
     final cycleDay =
         ref.watch(dashboardSnapshotProvider).valueOrNull?.cycleStartDay ?? 1;
+    final lastBackupAt = ref.watch(lastBackupAtProvider).valueOrNull;
+    final lastBackupText = lastBackupAt == null
+        ? l10n.settingsLastBackupNever
+        : l10n.settingsLastBackupAt(
+            DateFormat.yMd(
+              locale.languageCode,
+            ).add_Hm().format(lastBackupAt.toLocal()),
+          );
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
@@ -377,7 +537,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
 
         const SizedBox(height: 20),
-        SectionHeader(title: l10n.settingsBackupSectionTitle),
+        SectionHeader(
+          title: l10n.settingsBackupSectionTitle,
+          subtitle: lastBackupText,
+        ),
         const SizedBox(height: 6),
         PouchyStaggeredReveal(
           index: 3,
@@ -386,7 +549,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               children: [
                 ListTile(
                   leading: Icon(
-                    Icons.upload_file_outlined,
+                    Icons.enhanced_encryption_outlined,
                     color: theme.colorScheme.primary,
                   ),
                   title: Text(
@@ -401,7 +564,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.chevron_right_rounded),
-                  onTap: _exporting ? null : () => _exportBackup(l10n),
+                  onTap: _exporting ? null : () => _exportEncryptedBackup(l10n),
                 ),
                 const Divider(),
                 ListTile(
@@ -422,6 +585,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         )
                       : const Icon(Icons.chevron_right_rounded),
                   onTap: _importing ? null : () => _importBackup(l10n),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: Icon(
+                    Icons.data_object_rounded,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(
+                    l10n.settingsExportJsonTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: _exporting ? null : () => _exportPlainJsonBackup(l10n),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: Icon(
+                    Icons.table_chart_outlined,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Text(
+                    l10n.settingsExportCsvTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: _exporting ? null : () => _exportCsv(l10n),
                 ),
               ],
             ),
@@ -562,6 +753,94 @@ class _EditCycleSheetState extends ConsumerState<_EditCycleSheet> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Password prompt dialog for `.pouchy` E2EE backup export & import.
+class _BackupPasswordDialog extends StatefulWidget {
+  const _BackupPasswordDialog({
+    required this.title,
+    required this.requireConfirmation,
+  });
+
+  final String title;
+  final bool requireConfirmation;
+
+  @override
+  State<_BackupPasswordDialog> createState() => _BackupPasswordDialogState();
+}
+
+class _BackupPasswordDialogState extends State<_BackupPasswordDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _passwordController = TextEditingController();
+  final _confirmController = TextEditingController();
+  bool _obscure = true;
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _confirmController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) return;
+    Navigator.pop(context, _passwordController.text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              controller: _passwordController,
+              obscureText: _obscure,
+              autofocus: true,
+              decoration: InputDecoration(
+                labelText: l10n.settingsBackupPasswordHint,
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _obscure
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                  ),
+                  onPressed: () => setState(() => _obscure = !_obscure),
+                ),
+              ),
+              validator: (v) => (v == null || v.isEmpty)
+                  ? l10n.settingsBackupPasswordEmpty
+                  : null,
+            ),
+            if (widget.requireConfirmation) ...[
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _confirmController,
+                obscureText: _obscure,
+                decoration: InputDecoration(
+                  labelText: l10n.settingsBackupPasswordConfirmHint,
+                ),
+                validator: (v) => v != _passwordController.text
+                    ? l10n.settingsBackupPasswordMismatch
+                    : null,
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l10n.cancelAction),
+        ),
+        FilledButton(onPressed: _submit, child: Text(l10n.confirmAction)),
+      ],
     );
   }
 }

@@ -12,10 +12,13 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/amount_text.dart';
 import '../../../core/widgets/empty_state_view.dart';
 import '../../../core/widgets/pouchy_motion.dart';
+import '../../../core/widgets/pouchy_primary_button.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../subscriptions/presentation/add_subscription_sheet.dart';
 import 'jar_quick_deposit_sheet.dart';
+import 'wallet_checkin_sheet.dart';
 
 /// Warm Organic Paper-Craft Wallets & Jars screen.
 ///
@@ -91,6 +94,25 @@ class WalletsScreen extends ConsumerWidget {
                   amount: balance?.availableBalance ?? 0,
                   emphasize: true,
                 ),
+                const SizedBox(height: 18),
+                PouchyPrimaryButton(
+                  label: l10n.walletCheckinAction,
+                  icon: Icons.fact_check_outlined,
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    Navigator.pop(ctx);
+                    final saved = await showModalBottomSheet<bool>(
+                      context: context,
+                      isScrollControlled: true,
+                      builder: (_) => WalletCheckinSheet(wallet: wallet),
+                    );
+                    if (saved == true) {
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(l10n.walletCheckinSaved)),
+                      );
+                    }
+                  },
+                ),
               ],
             ),
           ),
@@ -106,6 +128,11 @@ class WalletsScreen extends ConsumerWidget {
     final semantics = PouchySemanticColors.of(context);
     final walletsAsync = ref.watch(activeWalletsProvider);
     final jarsAsync = ref.watch(activeJarsProvider);
+    final subs = ref.watch(activeSubscriptionsProvider).valueOrNull ?? const [];
+    final pendingOccurrences =
+        ref.watch(pendingSubscriptionOccurrencesProvider).valueOrNull ??
+        const [];
+    final subById = {for (final s in subs) s.id: s};
     final walletBalances =
         ref.watch(walletBalancesProvider).valueOrNull ?? const [];
     final jarBalances = ref.watch(jarBalancesProvider).valueOrNull ?? const [];
@@ -407,6 +434,128 @@ class WalletsScreen extends ConsumerWidget {
                     );
                   },
                 ),
+
+            const SizedBox(height: 16),
+            SectionHeader(
+              title: l10n.subscriptionsSectionTitle,
+              action: wallets.isEmpty
+                  ? null
+                  : TextButton(
+                      onPressed: () async {
+                        final messenger = ScaffoldMessenger.of(context);
+                        final saved = await showModalBottomSheet<bool>(
+                          context: context,
+                          isScrollControlled: true,
+                          builder: (_) =>
+                              AddSubscriptionSheet(wallets: wallets),
+                        );
+                        if (saved == true) {
+                          messenger.showSnackBar(
+                            SnackBar(content: Text(l10n.subscriptionsSaved)),
+                          );
+                        }
+                      },
+                      child: Text(l10n.subscriptionsAddAction),
+                    ),
+            ),
+            const SizedBox(height: 6),
+            if (subs.isEmpty)
+              EmptyStateView(
+                icon: Icons.autorenew_rounded,
+                message: l10n.subscriptionsEmpty,
+              )
+            else ...[
+              for (final occ in pendingOccurrences)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                subById[occ.subscriptionId]?.name ??
+                                    occ.subscriptionId,
+                                style: theme.textTheme.titleMedium,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            AmountText(
+                              occ.expectedAmount,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(occ.dueDate, style: theme.textTheme.bodySmall),
+                        const SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            TextButton(
+                              onPressed: () async {
+                                await ref
+                                    .read(subscriptionRepositoryProvider)
+                                    .skipOccurrence(occ.id);
+                                ref.invalidate(
+                                  pendingSubscriptionOccurrencesProvider,
+                                );
+                                ref.invalidate(dashboardSnapshotProvider);
+                              },
+                              child: Text(l10n.subscriptionsSkipAction),
+                            ),
+                            const SizedBox(width: 8),
+                            FilledButton(
+                              onPressed: () async {
+                                await ref
+                                    .read(subscriptionRepositoryProvider)
+                                    .confirmOccurrence(occurrenceId: occ.id);
+                                ref.invalidate(
+                                  pendingSubscriptionOccurrencesProvider,
+                                );
+                                ref.invalidate(dashboardSnapshotProvider);
+                                ref.invalidate(walletBalancesProvider);
+                                ref.invalidate(recentTransactionsProvider);
+                                ref.invalidate(allTransactionsProvider);
+                              },
+                              child: Text(l10n.subscriptionsConfirmAction),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              for (final sub in subs)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.autorenew_rounded,
+                      color: theme.colorScheme.primary,
+                    ),
+                    title: Text(
+                      sub.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Text(
+                      l10n.onboardingCycleDayMonthly(sub.billingDay ?? 1),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    trailing: AmountText(
+                      sub.currentAmount,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                ),
+            ],
           ],
         );
       },

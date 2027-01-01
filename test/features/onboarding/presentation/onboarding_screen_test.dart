@@ -4,12 +4,15 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pouchy_app/core/database/app_database.dart';
 import 'package:pouchy_app/core/database/database_provider.dart';
 import 'package:pouchy_app/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:pouchy_app/l10n/app_localizations.dart';
 
 void main() {
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
   testWidgets('completes Office 50/30/20 onboarding and navigates to /home', (
     tester,
   ) async {
@@ -53,25 +56,30 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    // Step 1 -> tap "Bắt đầu" to enter Step 2 setup
+    await tester.tap(find.text('Bắt đầu'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
 
     // Default Office persona displays 50/30/20 preview (80% of 10,000,000 = 8.000.000 đ)
     expect(find.textContaining('8.000.000 đ'), findsOneWidget);
 
     // Tap Student persona, then back to Office
     await tester.tap(find.textContaining('Sinh viên'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
 
     await tester.tap(find.textContaining('Dân văn phòng'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
 
     // Submit onboarding
     final submitBtn = find.byType(FilledButton);
     await tester.ensureVisible(submitBtn);
     await tester.tap(submitBtn);
     await tester.pump();
-    await tester.pump();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
 
     final periods = await db.select(db.budgetPeriods).get();
     expect(periods.single.budgetAmount, 8000000);

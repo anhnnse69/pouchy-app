@@ -46,6 +46,17 @@
     }
   },
   "onboardingStartButton": "Start using Pouchy",
+  "onboardingGetStarted": "Get started",
+  "onboardingPrivacyCompact": "Encrypted on-device · No bank linking",
+  "homeJarQuickDeposit": "+ Top up",
+  "jarDepositTitle": "Add to savings jar",
+  "jarDepositCountsBudget": "Count toward today''s budget",
+  "walletsTotalAvailable": "Total available balance",
+  "walletDetailSubtitle": "Wallet balance breakdown",
+  "reportsAddFirstTx": "Log your first transaction",
+  "settingsSecurityAction": "Security details",
+  "settingsSecuritySheetTitle": "On-device security",
+  "settingsSecuritySheetBody": "Your financial data is encrypted with AES-256 (SQLite3MultipleCiphers) using a device-only key stored in Android Keystore / iOS Keychain. Pouchy never links banks, reads SMS, or uploads data to third-party servers.",
   "onboardingCycleDay1": "Day 1 (Start of month)",
   "onboardingCycleDay5": "Day 5 (Payday)",
   "onboardingCycleDay15": "Day 15 (Mid-month)",
@@ -186,6 +197,32 @@
   "walletRealBalance": "Real",
   "walletReservedBalance": "In Jars",
   "walletAvailableBalance": "Available",
+  "walletCheckinAction": "Balance check-in",
+  "walletCheckinTitle": "Balance check-in: {wallet}",
+  "@walletCheckinTitle": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "walletCheckinLedgerLabel": "Current ledger real balance",
+  "walletCheckinActualLabel": "Actual balance right now (VND)",
+  "walletCheckinMatched": "Matches ledger — checkpoint will be recorded with no adjustment.",
+  "walletCheckinFirstNotice": "First check-in adjusts balance only (no fake expenses).",
+  "walletCheckinOptionBundled": "Record as bundled daily expense",
+  "walletCheckinOptionAdjust": "Adjust balance only (excluded from reports)",
+  "walletCheckinOptionIncome": "Record as forgotten income",
+  "walletCheckinSaved": "Wallet balance checked in!",
+  "subscriptionsSectionTitle": "Fixed Bills & Subscriptions",
+  "subscriptionsAddAction": "+ Add bill",
+  "subscriptionsEmpty": "No recurring bills yet. Add rent, Netflix, or 4G to reserve them automatically.",
+  "subscriptionsConfirmAction": "Confirm paid",
+  "subscriptionsSkipAction": "Skip",
+  "subscriptionsAddTitle": "Add recurring bill",
+  "subscriptionsNameLabel": "Service / Bill name",
+  "subscriptionsDayLabel": "Billing day (1–31)",
+  "subscriptionsSaved": "Recurring bill added!",
   "jarProgressTarget": "Target {target}",
   "@jarProgressTarget": {
     "placeholders": {
@@ -244,11 +281,30 @@
   "settingsRerunOnboardingTitle": "Change starter template (Onboarding)",
   "settingsRerunOnboardingSubtitle": "Re-select Student, Office 50/30/20, or Freelancer setup.",
   "settingsBackupSectionTitle": "Security & Local Backup",
-  "settingsBackupSectionSubtitle": "Export and restore local .pouchy backups on your device",
-  "settingsExportTitle": "Export local backup (.pouchy)",
-  "settingsExportSubtitle": "Save an encrypted backup copy to the app documents folder.",
-  "settingsImportTitle": "Restore from backup file",
-  "settingsImportSubtitle": "Restore from the latest .pouchy backup with rollback protection.",
+  "settingsBackupSectionSubtitle": "Export and restore portable .pouchy backups across any OS",
+  "settingsLastBackupNever": "Not backed up yet — export a .pouchy file to keep your data safe",
+  "settingsLastBackupAt": "Last backup: {date}",
+  "@settingsLastBackupAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsExportTitle": "Export encrypted backup (.pouchy)",
+  "settingsExportSubtitle": "Password-protected E2EE file usable on Android, iOS, and Desktop.",
+  "settingsExportJsonTitle": "Export plain JSON (unencrypted)",
+  "settingsExportJsonWarningTitle": "Unencrypted JSON warning",
+  "settingsExportJsonWarningBody": "This JSON file is NOT encrypted — anyone with the file can read your spending data. Store it safely or use .pouchy instead.",
+  "settingsExportCsvTitle": "Export transactions CSV (Excel / Sheets)",
+  "settingsImportTitle": "Restore from backup (.pouchy / .json)",
+  "settingsImportSubtitle": "Pick a backup file with atomic rollback safety.",
+  "settingsBackupPasswordExportTitle": "Set backup password",
+  "settingsBackupPasswordImportTitle": "Enter backup password",
+  "settingsBackupPasswordHint": "Backup password",
+  "settingsBackupPasswordConfirmHint": "Confirm password",
+  "settingsBackupPasswordEmpty": "Password cannot be empty",
+  "settingsBackupPasswordMismatch": "Passwords do not match",
   "settingsImportConfirmTitle": "Restore data",
   "settingsImportConfirmMessage": "This replaces current local data with the backup file. Continue?",
   "settingsImportConfirmAction": "Restore",
@@ -268,8 +324,11 @@
       }
     }
   },
-  "settingsImportNoFile": "No .pouchy backup file found on device.",
+  "settingsImportNoFile": "No backup file selected.",
   "settingsImportSuccess": "Data restored successfully!",
+  "settingsImportWrongPassword": "Incorrect password or corrupted .pouchy file.",
+  "settingsImportInvalidFormat": "Selected file is not a valid Pouchy backup.",
+  "settingsImportUnsupportedVersion": "This backup was created by a newer version of Pouchy.",
   "settingsImportError": "Restore failed: {error}",
   "@settingsImportError": {
     "placeholders": {

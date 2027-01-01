@@ -1,51 +1,91 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
+import '../theme/pouchy_semantic_colors.dart';
 
-/// Circular Pouchy mascot avatar with an optional warm mint/gold halo.
-class PouchyAvatar extends StatelessWidget {
-  const PouchyAvatar({super.key, this.size = 40, this.showGlow = false});
+/// Clean circular Pouchy mascot avatar (no harsh outer dark ring) with optional
+/// soft glow and subtle floating/breathing motion that honors reduced motion.
+class PouchyAvatar extends StatefulWidget {
+  const PouchyAvatar({
+    super.key,
+    this.size = 40,
+    this.showGlow = false,
+    this.breathe = false,
+  });
 
   final double size;
   final bool showGlow;
+  final bool breathe;
 
   static const assetPath = 'assets/images/pouchy_logo.png';
 
   @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final ringColor = isDark
-        ? AppColors.primaryMintDark
-        : AppColors.primaryMintLight;
-    final haloBg = isDark
-        ? AppColors.primaryDeepTealLight
-        : AppColors.ribbonCreamLight;
+  State<PouchyAvatar> createState() => _PouchyAvatarState();
+}
 
-    return Container(
-      width: size,
-      height: size,
+class _PouchyAvatarState extends State<PouchyAvatar>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.breathe) {
+      _controller = AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 2600),
+      )..repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final semantics = PouchySemanticColors.of(context);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+
+    final avatar = Container(
+      width: widget.size,
+      height: widget.size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: haloBg,
-        border: Border.all(color: ringColor, width: showGlow ? 3 : 1.5),
-        boxShadow: showGlow
+        color: semantics.creamPanel,
+        boxShadow: widget.showGlow
             ? [
                 BoxShadow(
-                  color: ringColor.withValues(alpha: 0.45),
+                  color: semantics.mintPanel.withValues(alpha: 0.45),
                   blurRadius: 24,
-                  spreadRadius: 4,
+                  spreadRadius: 2,
                 ),
               ]
             : null,
       ),
       child: ClipOval(
         child: Image.asset(
-          assetPath,
-          width: size,
-          height: size,
+          PouchyAvatar.assetPath,
+          width: widget.size,
+          height: widget.size,
           fit: BoxFit.cover,
         ),
       ),
+    );
+
+    if (!widget.breathe || reduceMotion || _controller == null) {
+      return avatar;
+    }
+
+    return AnimatedBuilder(
+      animation: _controller!,
+      child: avatar,
+      builder: (context, child) {
+        final t = Curves.easeInOutSine.transform(_controller!.value);
+        final offsetY = (t - 0.5) * 6.0;
+        return Transform.translate(offset: Offset(0, offsetY), child: child);
+      },
     );
   }
 }

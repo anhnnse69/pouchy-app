@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../theme/pouchy_semantic_colors.dart';
 import 'pouchy_motion.dart';
 
-/// Selectable bordered card with concentric outer radius (`20dp` = `12dp` pad
-/// + `8dp` inner radius), smooth state transition, and tactile press feedback.
+/// Soft tonal selection card (`24dp` outer radius = `12dp` pad + `12dp` inner
+/// concentric radius) with smooth highlight and tactile press scale.
 class PouchySelectionCard extends StatelessWidget {
   const PouchySelectionCard({
     super.key,
     required this.selected,
     required this.onTap,
     required this.child,
-    this.margin = const EdgeInsets.only(bottom: 10),
-    this.padding = const EdgeInsets.all(12),
+    this.margin = const EdgeInsets.only(bottom: 12),
+    this.padding = const EdgeInsets.all(14),
   });
 
   final bool selected;
@@ -20,11 +21,14 @@ class PouchySelectionCard extends StatelessWidget {
   final EdgeInsetsGeometry margin;
   final EdgeInsetsGeometry padding;
 
-  static const double outerRadius = 20;
+  static const double outerRadius = 24;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final semantics = PouchySemanticColors.of(context);
+    final isLight = theme.brightness == Brightness.light;
     final duration = PouchyMotion.resolve(context, PouchyMotion.standard);
     final radius = BorderRadius.circular(outerRadius);
 
@@ -37,15 +41,21 @@ class PouchySelectionCard extends StatelessWidget {
           curve: PouchyMotion.easeOut,
           decoration: BoxDecoration(
             color: selected
-                ? colorScheme.primaryContainer.withValues(alpha: 0.38)
-                : colorScheme.surfaceContainerLowest,
+                ? semantics.mintPanel.withValues(alpha: isLight ? 0.42 : 0.72)
+                : scheme.surfaceContainerLowest,
             borderRadius: radius,
-            border: Border.all(
-              color: selected
-                  ? colorScheme.primary
-                  : colorScheme.outlineVariant,
-              width: selected ? 2 : 1,
-            ),
+            border: selected
+                ? Border.all(color: scheme.primary, width: 2)
+                : null,
+            boxShadow: isLight
+                ? [
+                    BoxShadow(
+                      color: semantics.cardShadow,
+                      blurRadius: 14,
+                      offset: const Offset(0, 5),
+                    ),
+                  ]
+                : null,
           ),
           child: Material(
             type: MaterialType.transparency,

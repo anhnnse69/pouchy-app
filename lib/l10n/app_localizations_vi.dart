@@ -86,6 +86,41 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingStartButton => 'Bắt đầu dùng Pouchy';
 
   @override
+  String get onboardingGetStarted => 'Bắt đầu';
+
+  @override
+  String get onboardingPrivacyCompact =>
+      'Lưu cục bộ mã hóa · Không liên kết ngân hàng';
+
+  @override
+  String get homeJarQuickDeposit => '+ Góp';
+
+  @override
+  String get jarDepositTitle => 'Góp vào ống heo';
+
+  @override
+  String get jarDepositCountsBudget => 'Trừ vào ngân sách hôm nay';
+
+  @override
+  String get walletsTotalAvailable => 'Tổng tài sản khả dụng';
+
+  @override
+  String get walletDetailSubtitle => 'Chi tiết số dư ví';
+
+  @override
+  String get reportsAddFirstTx => 'Ghi giao dịch đầu tiên';
+
+  @override
+  String get settingsSecurityAction => 'Chi tiết bảo mật';
+
+  @override
+  String get settingsSecuritySheetTitle => 'Bảo mật cục bộ trên máy';
+
+  @override
+  String get settingsSecuritySheetBody =>
+      'Dữ liệu tài chính được mã hóa chuẩn AES-256 (SQLite3MultipleCiphers) với khóa riêng lưu trong Android Keystore / iOS Keychain. Pouchy không liên kết ngân hàng, không đọc SMS và không tải dữ liệu lên máy chủ bên thứ ba.';
+
+  @override
   String get onboardingCycleDay1 => 'Ngày 1 (Đầu tháng)';
 
   @override
@@ -302,6 +337,69 @@ class AppLocalizationsVi extends AppLocalizations {
   String get walletAvailableBalance => 'Khả dụng';
 
   @override
+  String get walletCheckinAction => 'Chốt số dư (Check-in)';
+
+  @override
+  String walletCheckinTitle(String wallet) {
+    return 'Chốt số dư: $wallet';
+  }
+
+  @override
+  String get walletCheckinLedgerLabel => 'Số dư thực trên sổ hiện tại';
+
+  @override
+  String get walletCheckinActualLabel => 'Số dư thực tế hiện có (VND)';
+
+  @override
+  String get walletCheckinMatched =>
+      'Khớp sổ — chỉ ghi mốc đối soát, không tạo giao dịch.';
+
+  @override
+  String get walletCheckinFirstNotice =>
+      'Lần chốt đầu tiên chỉ điều chỉnh số dư, không tạo chi tiêu ảo.';
+
+  @override
+  String get walletCheckinOptionBundled => 'Ghi nhận chi tiêu sinh hoạt gộp';
+
+  @override
+  String get walletCheckinOptionAdjust =>
+      'Chỉ điều chỉnh số dư (không tính vào báo cáo)';
+
+  @override
+  String get walletCheckinOptionIncome => 'Ghi nhận thu nhập bị quên';
+
+  @override
+  String get walletCheckinSaved => 'Đã chốt số dư ví!';
+
+  @override
+  String get subscriptionsSectionTitle => 'Hóa đơn cố định & Gói dịch vụ';
+
+  @override
+  String get subscriptionsAddAction => '+ Thêm gói';
+
+  @override
+  String get subscriptionsEmpty =>
+      'Chưa có khoản định kỳ nào. Thêm tiền trọ, Netflix hoặc 4G để tự động trừ ngân sách.';
+
+  @override
+  String get subscriptionsConfirmAction => 'Đã trả';
+
+  @override
+  String get subscriptionsSkipAction => 'Bỏ qua';
+
+  @override
+  String get subscriptionsAddTitle => 'Thêm khoản cố định / dịch vụ';
+
+  @override
+  String get subscriptionsNameLabel => 'Tên dịch vụ / Hóa đơn';
+
+  @override
+  String get subscriptionsDayLabel => 'Ngày thanh toán hàng tháng (1–31)';
+
+  @override
+  String get subscriptionsSaved => 'Đã thêm khoản định kỳ!';
+
+  @override
   String jarProgressTarget(String target) {
     return 'Mục tiêu $target';
   }
@@ -429,21 +527,62 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsBackupSectionSubtitle =>
-      'Xuất và khôi phục bản sao lưu .pouchy trên thiết bị';
+      'Xuất và khôi phục bản sao lưu .pouchy trên mọi hệ điều hành';
 
   @override
-  String get settingsExportTitle => 'Xuất bản sao lưu (.pouchy)';
+  String get settingsLastBackupNever =>
+      'Chưa sao lưu — hãy xuất file .pouchy để bảo vệ dữ liệu';
+
+  @override
+  String settingsLastBackupAt(String date) {
+    return 'Sao lưu gần nhất: $date';
+  }
+
+  @override
+  String get settingsExportTitle => 'Xuất sao lưu mã hóa (.pouchy)';
 
   @override
   String get settingsExportSubtitle =>
-      'Lưu file sao lưu mã hóa vào thư mục ứng dụng.';
+      'File mã hóa bằng mật khẩu, dùng được trên Android, iOS & máy tính.';
 
   @override
-  String get settingsImportTitle => 'Khôi phục từ file sao lưu';
+  String get settingsExportJsonTitle => 'Xuất file JSON (không mã hóa)';
+
+  @override
+  String get settingsExportJsonWarningTitle =>
+      'Cảnh báo file JSON không mã hóa';
+
+  @override
+  String get settingsExportJsonWarningBody =>
+      'File JSON này KHÔNG được mã hóa — bất kỳ ai có file đều đọc được dữ liệu chi tiêu. Hãy lưu trữ cẩn thận hoặc dùng file .pouchy.';
+
+  @override
+  String get settingsExportCsvTitle => 'Xuất giao dịch CSV (Excel / Sheets)';
+
+  @override
+  String get settingsImportTitle => 'Khôi phục từ sao lưu (.pouchy / .json)';
 
   @override
   String get settingsImportSubtitle =>
-      'Khôi phục dữ liệu từ bản .pouchy mới nhất với cơ chế rollback an toàn.';
+      'Chọn file sao lưu với cơ chế rollback an toàn.';
+
+  @override
+  String get settingsBackupPasswordExportTitle => 'Đặt mật khẩu sao lưu';
+
+  @override
+  String get settingsBackupPasswordImportTitle => 'Nhập mật khẩu sao lưu';
+
+  @override
+  String get settingsBackupPasswordHint => 'Mật khẩu sao lưu';
+
+  @override
+  String get settingsBackupPasswordConfirmHint => 'Nhập lại mật khẩu';
+
+  @override
+  String get settingsBackupPasswordEmpty => 'Mật khẩu không được để trống';
+
+  @override
+  String get settingsBackupPasswordMismatch => 'Mật khẩu nhập lại không khớp';
 
   @override
   String get settingsImportConfirmTitle => 'Khôi phục dữ liệu';
@@ -466,11 +605,22 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get settingsImportNoFile =>
-      'Không tìm thấy file sao lưu .pouchy nào trong máy.';
+  String get settingsImportNoFile => 'Chưa chọn file sao lưu nào.';
 
   @override
   String get settingsImportSuccess => 'Đã khôi phục dữ liệu thành công!';
+
+  @override
+  String get settingsImportWrongPassword =>
+      'Sai mật khẩu hoặc file .pouchy bị hỏng.';
+
+  @override
+  String get settingsImportInvalidFormat =>
+      'File đã chọn không phải bản sao lưu Pouchy hợp lệ.';
+
+  @override
+  String get settingsImportUnsupportedVersion =>
+      'Bản sao lưu này được tạo từ phiên bản Pouchy mới hơn.';
 
   @override
   String settingsImportError(String error) {

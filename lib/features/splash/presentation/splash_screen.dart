@@ -5,12 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/database/database_provider.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/pouchy_semantic_colors.dart';
+import '../../../core/widgets/paper_grain_overlay.dart';
 import '../../../core/widgets/pouchy_avatar.dart';
 import '../../../l10n/app_localizations.dart';
 
-/// Lightweight startup splash screen that resolves onboarding state while
-/// showcasing the Pouchy mascot, then routes to `/home` or `/onboarding`.
+/// Warm Organic startup splash screen showcasing the Pouchy mascot while
+/// resolving onboarding state, then routing to `/home` or `/onboarding`.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({
     super.key,
@@ -63,22 +64,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final semantics = PouchySemanticColors.of(context);
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
 
-    final gradientColors = isDark
-        ? const [
-            AppColors.surfaceBgDark,
-            AppColors.splashMidDark,
-            AppColors.surfaceBgDark,
-          ]
-        : const [
-            AppColors.splashStartLight,
-            AppColors.surfaceBgLight,
-            AppColors.ribbonCreamLight,
-          ];
-
-    const avatar = PouchyAvatar(size: 136, showGlow: true);
+    const avatar = PouchyAvatar(size: 132, showGlow: true);
     final titleBlock = Column(
       children: [
         Text(
@@ -98,41 +87,43 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     );
 
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: gradientColors,
+      body: PaperGrainOverlay(
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [theme.colorScheme.surface, semantics.creamPanel],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (reduceMotion)
-                avatar
-              else
-                ScaleTransition(scale: _scale, child: avatar),
-              const SizedBox(height: 24),
-              if (reduceMotion)
-                titleBlock
-              else
-                FadeTransition(opacity: _fade, child: titleBlock),
-              const SizedBox(height: 36),
-              SizedBox(
-                width: 120,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(999),
-                  child: LinearProgressIndicator(
-                    minHeight: 5,
-                    backgroundColor: theme.colorScheme.primaryContainer,
-                    color: theme.colorScheme.primary,
+          child: SafeArea(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (reduceMotion)
+                  avatar
+                else
+                  ScaleTransition(scale: _scale, child: avatar),
+                const SizedBox(height: 24),
+                if (reduceMotion)
+                  titleBlock
+                else
+                  FadeTransition(opacity: _fade, child: titleBlock),
+                const SizedBox(height: 36),
+                SizedBox(
+                  width: 120,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: LinearProgressIndicator(
+                      minHeight: 5,
+                      backgroundColor: theme.colorScheme.surfaceContainerHigh,
+                      color: theme.colorScheme.primary,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

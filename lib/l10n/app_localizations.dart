@@ -236,6 +236,72 @@ abstract class AppLocalizations {
   /// **'Start using Pouchy'**
   String get onboardingStartButton;
 
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingPrivacyCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted on-device · No bank linking'**
+  String get onboardingPrivacyCompact;
+
+  /// No description provided for @homeJarQuickDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Top up'**
+  String get homeJarQuickDeposit;
+
+  /// No description provided for @jarDepositTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to savings jar'**
+  String get jarDepositTitle;
+
+  /// No description provided for @jarDepositCountsBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Count toward today\'\'s budget'**
+  String get jarDepositCountsBudget;
+
+  /// No description provided for @walletsTotalAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total available balance'**
+  String get walletsTotalAvailable;
+
+  /// No description provided for @walletDetailSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet balance breakdown'**
+  String get walletDetailSubtitle;
+
+  /// No description provided for @reportsAddFirstTx.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your first transaction'**
+  String get reportsAddFirstTx;
+
+  /// No description provided for @settingsSecurityAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Security details'**
+  String get settingsSecurityAction;
+
+  /// No description provided for @settingsSecuritySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device security'**
+  String get settingsSecuritySheetTitle;
+
+  /// No description provided for @settingsSecuritySheetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your financial data is encrypted with AES-256 (SQLite3MultipleCiphers) using a device-only key stored in Android Keystore / iOS Keychain. Pouchy never links banks, reads SMS, or uploads data to third-party servers.'**
+  String get settingsSecuritySheetBody;
+
   /// No description provided for @onboardingCycleDay1.
   ///
   /// In en, this message translates to:
@@ -620,6 +686,120 @@ abstract class AppLocalizations {
   /// **'Available'**
   String get walletAvailableBalance;
 
+  /// No description provided for @walletCheckinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance check-in'**
+  String get walletCheckinAction;
+
+  /// No description provided for @walletCheckinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance check-in: {wallet}'**
+  String walletCheckinTitle(String wallet);
+
+  /// No description provided for @walletCheckinLedgerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current ledger real balance'**
+  String get walletCheckinLedgerLabel;
+
+  /// No description provided for @walletCheckinActualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual balance right now (VND)'**
+  String get walletCheckinActualLabel;
+
+  /// No description provided for @walletCheckinMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches ledger — checkpoint will be recorded with no adjustment.'**
+  String get walletCheckinMatched;
+
+  /// No description provided for @walletCheckinFirstNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'First check-in adjusts balance only (no fake expenses).'**
+  String get walletCheckinFirstNotice;
+
+  /// No description provided for @walletCheckinOptionBundled.
+  ///
+  /// In en, this message translates to:
+  /// **'Record as bundled daily expense'**
+  String get walletCheckinOptionBundled;
+
+  /// No description provided for @walletCheckinOptionAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust balance only (excluded from reports)'**
+  String get walletCheckinOptionAdjust;
+
+  /// No description provided for @walletCheckinOptionIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Record as forgotten income'**
+  String get walletCheckinOptionIncome;
+
+  /// No description provided for @walletCheckinSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet balance checked in!'**
+  String get walletCheckinSaved;
+
+  /// No description provided for @subscriptionsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Bills & Subscriptions'**
+  String get subscriptionsSectionTitle;
+
+  /// No description provided for @subscriptionsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add bill'**
+  String get subscriptionsAddAction;
+
+  /// No description provided for @subscriptionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring bills yet. Add rent, Netflix, or 4G to reserve them automatically.'**
+  String get subscriptionsEmpty;
+
+  /// No description provided for @subscriptionsConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm paid'**
+  String get subscriptionsConfirmAction;
+
+  /// No description provided for @subscriptionsSkipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get subscriptionsSkipAction;
+
+  /// No description provided for @subscriptionsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring bill'**
+  String get subscriptionsAddTitle;
+
+  /// No description provided for @subscriptionsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Service / Bill name'**
+  String get subscriptionsNameLabel;
+
+  /// No description provided for @subscriptionsDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing day (1–31)'**
+  String get subscriptionsDayLabel;
+
+  /// No description provided for @subscriptionsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring bill added!'**
+  String get subscriptionsSaved;
+
   /// No description provided for @jarProgressTarget.
   ///
   /// In en, this message translates to:
@@ -845,32 +1025,104 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBackupSectionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Export and restore local .pouchy backups on your device'**
+  /// **'Export and restore portable .pouchy backups across any OS'**
   String get settingsBackupSectionSubtitle;
+
+  /// No description provided for @settingsLastBackupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not backed up yet — export a .pouchy file to keep your data safe'**
+  String get settingsLastBackupNever;
+
+  /// No description provided for @settingsLastBackupAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String settingsLastBackupAt(String date);
 
   /// No description provided for @settingsExportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Export local backup (.pouchy)'**
+  /// **'Export encrypted backup (.pouchy)'**
   String get settingsExportTitle;
 
   /// No description provided for @settingsExportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Save an encrypted backup copy to the app documents folder.'**
+  /// **'Password-protected E2EE file usable on Android, iOS, and Desktop.'**
   String get settingsExportSubtitle;
+
+  /// No description provided for @settingsExportJsonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export plain JSON (unencrypted)'**
+  String get settingsExportJsonTitle;
+
+  /// No description provided for @settingsExportJsonWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unencrypted JSON warning'**
+  String get settingsExportJsonWarningTitle;
+
+  /// No description provided for @settingsExportJsonWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This JSON file is NOT encrypted — anyone with the file can read your spending data. Store it safely or use .pouchy instead.'**
+  String get settingsExportJsonWarningBody;
+
+  /// No description provided for @settingsExportCsvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export transactions CSV (Excel / Sheets)'**
+  String get settingsExportCsvTitle;
 
   /// No description provided for @settingsImportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Restore from backup file'**
+  /// **'Restore from backup (.pouchy / .json)'**
   String get settingsImportTitle;
 
   /// No description provided for @settingsImportSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Restore from the latest .pouchy backup with rollback protection.'**
+  /// **'Pick a backup file with atomic rollback safety.'**
   String get settingsImportSubtitle;
+
+  /// No description provided for @settingsBackupPasswordExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set backup password'**
+  String get settingsBackupPasswordExportTitle;
+
+  /// No description provided for @settingsBackupPasswordImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter backup password'**
+  String get settingsBackupPasswordImportTitle;
+
+  /// No description provided for @settingsBackupPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get settingsBackupPasswordHint;
+
+  /// No description provided for @settingsBackupPasswordConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get settingsBackupPasswordConfirmHint;
+
+  /// No description provided for @settingsBackupPasswordEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Password cannot be empty'**
+  String get settingsBackupPasswordEmpty;
+
+  /// No description provided for @settingsBackupPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get settingsBackupPasswordMismatch;
 
   /// No description provided for @settingsImportConfirmTitle.
   ///
@@ -905,7 +1157,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsImportNoFile.
   ///
   /// In en, this message translates to:
-  /// **'No .pouchy backup file found on device.'**
+  /// **'No backup file selected.'**
   String get settingsImportNoFile;
 
   /// No description provided for @settingsImportSuccess.
@@ -913,6 +1165,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data restored successfully!'**
   String get settingsImportSuccess;
+
+  /// No description provided for @settingsImportWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password or corrupted .pouchy file.'**
+  String get settingsImportWrongPassword;
+
+  /// No description provided for @settingsImportInvalidFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected file is not a valid Pouchy backup.'**
+  String get settingsImportInvalidFormat;
+
+  /// No description provided for @settingsImportUnsupportedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was created by a newer version of Pouchy.'**
+  String get settingsImportUnsupportedVersion;
 
   /// No description provided for @settingsImportError.
   ///

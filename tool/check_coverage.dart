@@ -79,6 +79,7 @@ bool _isExcluded(String p) =>
 bool _isMandatory100(String p) =>
     p.startsWith('lib/core/utils/') ||
     p.startsWith('lib/core/database/') ||
+    p.startsWith('lib/core/backup/') ||
     p.contains('/domain/') ||
     p.contains('/data/');
 

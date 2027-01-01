@@ -227,7 +227,8 @@ jobs:
 
             mkdir -p build/ios/unsigned/Payload
             cp -R build/ios/iphoneos/Runner.app build/ios/unsigned/Payload/
-            (cd build/ios/unsigned && zip -qr "../../../../dist/ios/pouchy-${TAG}-ios-unsigned.ipa" Payload)
+            OUTPUT_IPA="$PWD/dist/ios/pouchy-${TAG}-ios-unsigned.ipa"
+            (cd build/ios/unsigned && zip -qr "$OUTPUT_IPA" Payload)
           fi
 
       - name: Upload iOS artifact

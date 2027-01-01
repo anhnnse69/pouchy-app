@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:pouchy_app/core/backup/local_file_backup_service.dart';
+import 'package:pouchy_app/core/backup/pouchy_crypto_envelope.dart';
 import 'package:pouchy_app/core/database/app_database.dart';
 import 'package:pouchy_app/core/database/database_connection.dart';
 import 'package:pouchy_app/core/database/database_provider.dart';
@@ -187,25 +189,36 @@ void main() {
         final persistedTxs = await TransactionRepository(db2).watchAll().first;
         expect(persistedTxs, hasLength(1));
         expect(persistedTxs.single.amount, 45000);
-        await db2.close();
-
-        // 3. Export encrypted backup file
-        await dbFile.copy(backupFile.path);
+        // 3. Export password-encrypted portable .pouchy backup
+        final backupService2 = LocalFileBackupService(
+          db2,
+          envelope: PouchyCryptoEnvelope(iterations: 1000),
+        );
+        await backupService2.exportEncryptedPouchy(
+          destination: backupFile,
+          password: 'e2e-backup-password',
+        );
         expect(await backupFile.exists(), isTrue);
+        await db2.close();
 
         // 4. Mutate DB (soft-delete the transaction)
         final db3 = AppDatabase(openEncryptedDatabaseFile(dbFile, key));
         await TransactionRepository(db3).softDelete('tx_first');
         expect(await TransactionRepository(db3).watchAll().first, isEmpty);
-        await db3.close();
 
-        // 5. Restore from backup file and reopen -> original tx is back!
-        await backupFile.copy(dbFile.path);
-        final db4 = AppDatabase(openEncryptedDatabaseFile(dbFile, key));
-        final restoredTxs = await TransactionRepository(db4).watchAll().first;
+        // 5. Restore from .pouchy into live DB -> original tx is back!
+        final backupService3 = LocalFileBackupService(
+          db3,
+          envelope: PouchyCryptoEnvelope(iterations: 1000),
+        );
+        await backupService3.importEncryptedPouchy(
+          source: backupFile,
+          password: 'e2e-backup-password',
+        );
+        final restoredTxs = await TransactionRepository(db3).watchAll().first;
         expect(restoredTxs, hasLength(1));
         expect(restoredTxs.single.note, 'Cơm tấm sườn bì chả');
-        await db4.close();
+        await db3.close();
       },
     );
   });

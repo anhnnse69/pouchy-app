@@ -7,7 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/budgets/domain/budget_period_calculator.dart';
 import '../../features/dashboard/domain/daily_safe_to_spend.dart';
 import '../../features/onboarding/data/onboarding_repository.dart';
+import '../../features/subscriptions/data/subscription_repository.dart';
 import '../../features/transactions/data/transaction_repository.dart';
+import '../../features/wallets/data/wallet_checkin_repository.dart';
+import '../backup/local_file_backup_service.dart';
 import '../utils/local_date.dart';
 import 'app_database.dart';
 import 'database_connection.dart';
@@ -25,6 +28,34 @@ final onboardingRepositoryProvider = Provider<OnboardingRepository>(
 
 final transactionRepositoryProvider = Provider<TransactionRepository>(
   (ref) => TransactionRepository(ref.watch(appDatabaseProvider)),
+);
+
+final walletCheckinRepositoryProvider = Provider<WalletCheckinRepository>(
+  (ref) => WalletCheckinRepository(ref.watch(appDatabaseProvider)),
+);
+
+final subscriptionRepositoryProvider = Provider<SubscriptionRepository>(
+  (ref) => SubscriptionRepository(ref.watch(appDatabaseProvider)),
+);
+
+final activeSubscriptionsProvider = StreamProvider<List<Subscription>>(
+  (ref) => ref.watch(subscriptionRepositoryProvider).watchActiveSubscriptions(),
+);
+
+final pendingSubscriptionOccurrencesProvider =
+    StreamProvider<List<SubscriptionOccurrence>>((ref) {
+      final today = LocalDate.fromDateTime(DateTime.now());
+      return ref
+          .watch(subscriptionRepositoryProvider)
+          .watchPendingOccurrences(today);
+    });
+
+final localFileBackupServiceProvider = Provider<LocalFileBackupService>(
+  (ref) => LocalFileBackupService(ref.watch(appDatabaseProvider)),
+);
+
+final lastBackupAtProvider = FutureProvider<DateTime?>(
+  (ref) => ref.watch(localFileBackupServiceProvider).getLastBackupAt(),
 );
 
 final onboardingCompletedProvider = FutureProvider<bool>(
@@ -126,6 +157,7 @@ final dashboardSnapshotProvider = FutureProvider<DashboardSnapshot?>((
 
   final db = ref.watch(appDatabaseProvider);
   final txRepo = ref.watch(transactionRepositoryProvider);
+  final subRepo = ref.watch(subscriptionRepositoryProvider);
   final today = LocalDate.fromDateTime(DateTime.now());
 
   final startDaySetting =
@@ -175,6 +207,10 @@ final dashboardSnapshotProvider = FutureProvider<DashboardSnapshot?>((
     if (period == null) return null;
   }
 
+  // Backfill active subscriptions through cycle end and reserve fixed expenses (PRD H-06).
+  await subRepo.backfillOccurrences(today: today, upToDate: range.endDate);
+  final fixedExpenses = await subRepo.getCycleFixedExpenses(range);
+
   final summary = await txRepo.getCycleSpendingSummary(
     cycleRange: range,
     today: today,
@@ -185,6 +221,8 @@ final dashboardSnapshotProvider = FutureProvider<DashboardSnapshot?>((
     DailySafeToSpendInput(
       cycleBudget: period.budgetAmount,
       remainingDays: remainingDays,
+      fullCycleFixedExpenses: fixedExpenses.fullCycleFixedExpenses,
+      postedFixedExpenses: fixedExpenses.postedFixedExpenses,
       priorDaysDailyExpenses: summary.priorDaysDailyExpenses,
       priorDaysPiggyDrops: summary.priorDaysPiggyDrops,
       todayDailyExpenses: summary.todayDailyExpenses,
@@ -201,6 +239,7 @@ final dashboardSnapshotProvider = FutureProvider<DashboardSnapshot?>((
   final balanceByJar = {for (final b in jarBalances) b.jarId: b.currentAmount};
 
   final cycleSpent =
+      fixedExpenses.postedFixedExpenses +
       summary.priorDaysDailyExpenses +
       summary.priorDaysPiggyDrops +
       summary.todayDailyExpenses +
